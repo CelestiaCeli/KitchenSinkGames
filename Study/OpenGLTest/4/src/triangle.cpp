@@ -13,6 +13,10 @@ bool Shape::IInit()
 
 bool Shape::IRender()
 {
+
+  glUseProgram(shader.GetShaderProgram());
+  glBindVertexArray(shader.GetVAO());
+  glDrawArrays(GL_TRIANGLES, 0, 3);
 	return true;
 }
 

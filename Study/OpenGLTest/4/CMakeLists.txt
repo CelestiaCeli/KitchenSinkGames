@@ -1,7 +1,7 @@
 cmake_minimum_required(VERSION 4.1)
 project(OpenGLTest)
 include(FetchContent)
-set(FETCHCONTENT_BASE_DIR ${cmake_SOURCE_DIR}lib/ext)
+set(FETCHCONTENT_BASE_DIR ${cmake_SOURCE_DIR}../lib/ext)
 
 message("installing  outsourced libraries...")
 

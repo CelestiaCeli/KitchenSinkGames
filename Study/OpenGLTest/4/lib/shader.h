@@ -22,6 +22,7 @@ class Shader : public Object
 		unsigned int geometry;
 		unsigned int tesselation;
 
+    GLuint shaderProgram;
 		unsigned int VBO;
 		unsigned int VAO;
 		unsigned int EBO;
@@ -40,6 +41,12 @@ class Shader : public Object
 		FileReader fileReader;
 	public:
 		unsigned int ID;
+
+    GLuint GetShaderProgram();
+
+  unsigned int GetVAO();
+  unsigned int GetVBO();
+  unsigned int GetEBO();
 
 		void CompileShader(const char* vShaderCode, const char* fShaderCode, const char* gShaderCode, const char* tShaderCode);
 		void CompileShader(const char* vShaderCode, const char* fShaderCode, const char* gShaderCode);

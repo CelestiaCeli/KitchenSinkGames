@@ -1,16 +1,13 @@
-
 #include "../lib/ext/glfw-src/deps/glad/gl.h"
 #include "../lib/ext/glfw-src/include/GLFW/glfw3.h"
 
 #include "../lib/object.h"
-#include "../lib/shadercompiler.h"
 #include "../lib/triangle.h"
 #include "../lib/background.h"
 #include "../lib/window.h"
 
 #include <vector>
 #include <list>
-#include <iostream>
 
 bool Init();
 bool Update(std::vector<Object*> list);
@@ -54,7 +51,6 @@ bool Init()
 					  Vector3(0.5f, -0.5f, 0.0f),
 					  Vector3(0.0f, 0.5f, 0.0f)
 				});
-		
 		testShape->shader.vertexPath = "../src/shaders/RGB.vs";
 		testShape->shader.fragmentPath = "../src/shaders/RGB.fs";
     testShape->IInit();
