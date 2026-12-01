@@ -44,12 +44,10 @@ bool FileReader::ValidFile(const char* _filePath)
 		file.open(_filePath);
 		if(file.fail())
 		{
-      std::printf("Lost!\n%s\n", _filePath);
 			return false;
 		}
 		else
 		{
-      std::printf("win!\n");
 			return true;
 		}
 	}

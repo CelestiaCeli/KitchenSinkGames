@@ -2,7 +2,7 @@
 
 bool Background::IUpdate()
 {
-  glfwPollEvents();
+	glfwPollEvents();
 	if (glfwGetKey(focusedWindow->GetWindow(), GLFW_KEY_LEFT) == GLFW_PRESS)
 	{
 		currColor.x -= CHANGE_AMT;

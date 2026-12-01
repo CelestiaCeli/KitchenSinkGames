@@ -115,7 +115,7 @@ void Shader::RenderConstructor()
 	glGetProgramiv(shaderProgram, GL_LINK_STATUS, &success);
 	if (!success) {
 		glGetProgramInfoLog(shaderProgram, 512, NULL, infoLog);
-		std::cout << "ERROR::SHADER::LINKING_FAILED\n" << infoLog << std::endl;
+		Logger::GetInstance().Log(LogType::WARNING, LogContent::SHADER_LINK);
 	}
 
   glUseProgram(shaderProgram);

@@ -1,0 +1,15 @@
+#include "log.h"
+
+template <typename T>
+static void DeletePointer(T* pointer)
+{
+	try
+	{
+		delete pointer;
+		pointer = nullptr;
+	}
+	catch(char* error)
+	{
+		Logger::GetInstance().Log(LogType::WARNING, LogContent::POINTER_DELETION_FAILED);
+	}
+}

@@ -1,0 +1,38 @@
+#pragma once
+#ifndef __RENDERCHAIN_H__
+#define __RENDERCHAIN_H__
+
+#include "object.h"
+#include "window.h"
+#include "triangle.h"
+#include "background.h"
+#include <vector>
+
+class RenderChain : Object
+{
+	
+	bool IUpdate() override;
+	bool IRender() override;
+	std::vector<Window*> windows;
+	std::vector<Object*> objects;
+
+	public:
+	bool IInit() override;
+
+	bool GameplayLoop();
+	bool WindowStatus();
+	bool AddToRenderChain(Object* newObject);
+	bool RemoveFromRenderChain(Object* newObject);
+
+	bool AddViewport(Window* newWindow);
+	bool RemoveViewport(Window* newWindow);
+	Window* GetViewport();
+	static RenderChain& GetInstance()
+	{
+		static RenderChain renderChain;
+		return renderChain;
+	}
+
+};
+
+#endif

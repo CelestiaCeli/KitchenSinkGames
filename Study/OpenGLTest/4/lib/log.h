@@ -31,6 +31,10 @@ namespace LogContent
 		FILE_INVALID = "Couldn't read file input!",
 		WINDOW_INIT_FAILED = "Couldn't intialize Window!",
 		GLAD_INIT_FAILED = "Couldn't intialize GLAD.",
+		GLFW_INIT_FAILED = "Couldn't initalize GLFW.",
+		SUBJECT_FAILED = "Failed to modify a subject!",
+		OBSERVER_NULL = "There is no defined behavior towards this observer.",
+		POINTER_DELETION_FAILED = "There was an error deleting the pointer.",
 		NUM_LOGCONTENT = "null";
 };
 
@@ -40,6 +44,7 @@ class Logger
 		Logger() {}
 	public:
 		void Log(std::string type, std::string content);
+
 		static Logger& GetInstance()
 		{
 			static Logger logger;

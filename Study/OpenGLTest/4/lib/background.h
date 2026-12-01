@@ -16,8 +16,8 @@ class Background : public VisualObject
     bool button_pressed = false;
     const float colorModifier = 1.0;
     float previousColor;
-		const float CHANGE_AMT = 0.1;
-		struct Vector3 currColor = { 0, 0, 0 };
+	const float CHANGE_AMT = 0.1;
+	struct Vector3 currColor = { 0, 0, 0 };
 	public:
 		bool IInit() override;
 		bool IUpdate() override;

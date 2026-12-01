@@ -10,7 +10,6 @@ bool Window::IRender()
 	catch(const char* error)
 	{
 		Logger::GetInstance().Log(LogType::ERROR, LogContent::WindowRenderNULL);
-		std::cout << error << std::endl;
 		return false;
 	}
 }
@@ -18,6 +17,12 @@ bool Window::IRender()
 GLFWwindow* Window::GetWindow()
 {
 	return window;
+}
+
+Window::~Window()
+{
+	windowClosed.Notify();
+
 }
 
 bool Window::IUpdate()
@@ -40,7 +45,7 @@ Window::Window(int _WINDOW_HEIGHT, int _WINDOW_WIDTH)
 	WINDOW_WIDTH = _WINDOW_WIDTH;
 	if (!IInit())
 	{
-		std::cout << "Startup failed" << std::endl;
+		Logger::GetInstance().Log(LogType::WARNING, LogContent::WINDOW_INIT_FAILED);
 	}
 }
 
@@ -53,9 +58,9 @@ bool Window::IInit()
 {
 	if (!glfwInit())
 	{
-		std::cout << "GLFW Init Failed";
+		Logger::GetInstance().Log(LogType::ERROR, LogContent::GLFW_INIT_FAILED);
 		return false;
-	}
+	};
 	glfwWindowHint(GLFW_CONTEXT_VERSION_MAJOR, 3);
 	glfwWindowHint(GLFW_CONTEXT_VERSION_MINOR, 3);
 	glfwWindowHint(GLFW_OPENGL_PROFILE, GLFW_OPENGL_CORE_PROFILE);
@@ -66,7 +71,6 @@ bool Window::IInit()
 	{
 		Logger::GetInstance().Log(LogType::ERROR, LogContent::WINDOW_INIT_FAILED);
 		glfwTerminate();
-		std::cout << "Test1" << std::endl;
 		return false;
 	}
 	else

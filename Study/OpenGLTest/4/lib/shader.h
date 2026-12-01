@@ -12,7 +12,6 @@
 #include <fstream>
 #include <sstream>
 #include <list>
-#include <iostream>
 
 class Shader : public Object
 {
