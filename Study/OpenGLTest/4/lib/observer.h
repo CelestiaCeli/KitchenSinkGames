@@ -3,8 +3,6 @@
 #define __OBSERVER_H__
 
 #include <string>
-#include "log.h"
-#include "pointerutils.h"
 
 class Observer
 {
@@ -15,7 +13,8 @@ class Observer
 		{
 			mName = _mName;
 		}
-		virtual  void OnNotify();
+		~Observer() {}
+		virtual void OnNotify() {}
 };
 
 #endif

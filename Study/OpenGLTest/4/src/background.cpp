@@ -11,20 +11,16 @@ bool Background::IUpdate()
 	{
 		currColor.x += CHANGE_AMT;
 	}
-	if (glfwGetKey(focusedWindow->GetWindow(), GLFW_KEY_E) == GLFW_PRESS)
+	colorToggler->IUpdate();
+	if (colorToggler->status)
 	{
-    if (button_pressed == false)
-      {
-        previousColor = currColor.y;
-        currColor.y = colorModifier;
-        button_pressed = true;
-      }
-    else
-      {
-        currColor.y = previousColor;
-        button_pressed = false;
-      }
+		currColor.y = 1.0;
 	}
+	else
+	{
+		currColor.y = 0.0;
+	}
+	
 	return true;
 }
 
@@ -37,5 +33,6 @@ bool Background::IRender()
 
 bool Background::IInit()
 {
+	colorToggler = new ButtonToggler(GLFW_KEY_E, focusedWindow);
 	return true;
 }

@@ -59,16 +59,17 @@ bool RenderChain::IInit()
 		
 		testShape->shader.vertexPath = "src/shaders/RGB.vs";
 		testShape->shader.fragmentPath = "src/shaders/RGB.fs";
-    	testShape->IInit();
+    	//testShape->IInit();
 
 		Background* background = new Background(windows.back());
+		background->IInit();
 
 		//Managing Observers
-		windows.back()->windowClosed.AddObserver(background);
-		windows.back()->windowClosed.AddObserver(testShape);
+	//	windows.back()->windowClosed.AddObserver(background);
+		//windows.back()->windowClosed.AddObserver(testShape);
 
-		objects.push_back(testShape);
-		objects.push_back(new Background(windows.back()));
+		//objects.push_back(testShape);
+		objects.push_back(background);
 
 		glfwSwapBuffers(windows.back()->GetWindow());
 		return true;
@@ -106,9 +107,10 @@ bool RenderChain::WindowStatus()
 			windows.erase(windows.begin() + i);
 	}
 	if (windows.size() == 0)
-		return true;
-	else
+		//Close program, no windows are active.
 		return false;
+	else
+		return true;
 
 }
 

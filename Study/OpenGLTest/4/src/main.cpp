@@ -8,14 +8,12 @@ int main()
 		{
 			while(RenderChain::GetInstance().WindowStatus())
 			{
-				if (RenderChain::GetInstance().GameplayLoop()) 
-				{ 
-					break;
-				}
+				RenderChain::GetInstance().GameplayLoop();
 			}
 		}
 		catch(std::string error)
 		{
+			Logger::GetInstance().Log(LogType::ERROR, LogContent::RENDER_CHAIN_ERROR);
 			return 1;
 		}
 	}

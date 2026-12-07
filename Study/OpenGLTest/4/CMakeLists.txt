@@ -3,7 +3,7 @@ project(OpenGLTest)
 include(FetchContent)
 set(FETCHCONTENT_BASE_DIR ${cmake_SOURCE_DIR}../lib/ext)
 set(DCMAKE_BUILD_TYPE Debug)
-message("installing  outsourced libraries...")
+message("installing outsourced libraries...")
 
 #Fetching git respositories that host the required deps
 

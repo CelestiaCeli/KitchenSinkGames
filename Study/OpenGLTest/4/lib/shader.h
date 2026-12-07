@@ -13,7 +13,7 @@
 #include <sstream>
 #include <list>
 
-class Shader : public Object
+class Shader
 {
 	private:
 		unsigned int vertex;
@@ -21,7 +21,7 @@ class Shader : public Object
 		unsigned int geometry;
 		unsigned int tesselation;
 
-    GLuint shaderProgram;
+    	GLuint shaderProgram;
 		unsigned int VBO;
 		unsigned int VAO;
 		unsigned int EBO;
@@ -41,11 +41,11 @@ class Shader : public Object
 	public:
 		unsigned int ID;
 
-    GLuint GetShaderProgram();
+    	GLuint GetShaderProgram();
 
-  unsigned int GetVAO();
-  unsigned int GetVBO();
-  unsigned int GetEBO();
+	  	unsigned int GetVAO();
+	  	unsigned int GetVBO();
+	  	unsigned int GetEBO();
 
 		void CompileShader(const char* vShaderCode, const char* fShaderCode, const char* gShaderCode, const char* tShaderCode);
 		void CompileShader(const char* vShaderCode, const char* fShaderCode, const char* gShaderCode);

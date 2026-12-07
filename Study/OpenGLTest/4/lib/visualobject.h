@@ -3,20 +3,16 @@
 #define __VISUAL_OBJECT__
 
 #include "object.h"
+#include "Visual.h"
 #include "observer.h"
 #include "window.h"
+#include "pointerutils.h"
 
-class VisualObject : public Object, public Observer
+class VisualObject : public Object, public Visual
 {
 	protected:
-		Window* focusedWindow;
-	public:
-		VisualObject(Window* _focusedWindow) : Observer("WindowWatcher")
-		{
-			focusedWindow = _focusedWindow;
-		}
-
-		void OnNotify() override;
+		VisualObject(Window* window) : Visual(window) {}
+		~VisualObject() {}
 };
 
 #endif

@@ -1,3 +1,7 @@
+#pragma once
+#ifndef __POINTER_UTILS__
+#define __POINTER_UTILS__
+
 #include "log.h"
 
 template <typename T>
@@ -13,3 +17,5 @@ static void DeletePointer(T* pointer)
 		Logger::GetInstance().Log(LogType::WARNING, LogContent::POINTER_DELETION_FAILED);
 	}
 }
+
+#endif

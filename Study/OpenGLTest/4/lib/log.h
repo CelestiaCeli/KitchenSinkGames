@@ -35,6 +35,7 @@ namespace LogContent
 		SUBJECT_FAILED = "Failed to modify a subject!",
 		OBSERVER_NULL = "There is no defined behavior towards this observer.",
 		POINTER_DELETION_FAILED = "There was an error deleting the pointer.",
+		RENDER_CHAIN_ERROR = "Fatal error in render chain.",
 		NUM_LOGCONTENT = "null";
 };
 

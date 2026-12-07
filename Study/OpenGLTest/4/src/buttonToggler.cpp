@@ -2,13 +2,12 @@
 
 bool ButtonToggler::Toggle()
 {
-	if (status)
-	{
-		return true;
-
-	}
+	locked = true;
+	std::cout << status << std::endl;
+	status = !status;
 	return true;
 }
+
 
 void ButtonToggler::SetKeyCode(int _keyCode)
 {
@@ -30,17 +29,33 @@ bool ButtonToggler::CompareKeyCode(int _keyCode)
 
 }
 
-bool  ButtonToggler::IUpdate()
+bool ButtonToggler::CheckStatus()
 {
-	if (locked)
-	{
-		glfwPollEvents();
+	glfwPollEvents();
 
-		int state = glfwGetKey(focusedWindow->GetWindow(), keyCode);
-		if (state == GLFW_RELEASE)
-		{
-			locked = false;
-		}
+	bool state = glfwGetKey(focusedWindow->GetWindow(), keyCode);
+	if (!locked && state)
+	{
+		Toggle();
+	}
+	else if (!state)
+	{
+		locked = false;
+	}
+	return false;
+}
+
+bool ButtonToggler::IInit() { return true; }
+bool ButtonToggler::IRender() { return true; }
+
+
+bool ButtonToggler::IUpdate()
+{
+	CheckStatus();
+	bool state = glfwGetKey(focusedWindow->GetWindow(), keyCode);
+	if (locked && !state)
+	{
+		locked = false;
 	}
 
 	return true;
