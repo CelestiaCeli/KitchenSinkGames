@@ -82,7 +82,7 @@ void Shader::CompileVertex(const char* _vShaderCode)
 
 	glGetShaderiv(vertex, GL_COMPILE_STATUS, &success);
 	if (!success)
-	{
+		{
 		Logger::GetInstance().Log(LogType::WARNING, LogContent::ERROR_SHADER_VERTEX);
 	}
 }

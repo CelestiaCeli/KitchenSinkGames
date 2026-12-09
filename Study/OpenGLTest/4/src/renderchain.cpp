@@ -56,8 +56,8 @@ bool RenderChain::IInit()
 						glm::vec3(0.0f, 0.5f, 0.0f)
 				}, windows.back());
 		
-		testShape->shader.vertexPath = "src/shaders/RGB.vs";
-		testShape->shader.fragmentPath = "src/shaders/RGB.fs";
+		testShape->shader.vertexPath = "src/shaders/glow.vs";
+		testShape->shader.fragmentPath = "src/shaders/glow.fs";
     	testShape->IInit();
 
 		Background* background = new Background(windows.back());

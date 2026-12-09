@@ -5,6 +5,7 @@
 #include "object.h"
 #include "window.h"
 #include "triangle.h"
+#include "glowShader.h"
 #include "background.h"
 #include <iostream>
 #include <vector>

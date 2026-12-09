@@ -5,6 +5,7 @@
 #include "ext/glfw-src/deps/glad/gl.h"
 #include "ext/glfw-src/include/GLFW/glfw3.h"
 #include "shader.h"
+#include "glowShader.h"
 #include "visualobject.h"
 #include "Vector3.h"
 #include <list>
@@ -16,7 +17,7 @@ class Shape : public VisualObject
 		int GetArraySize();
 		void SetVertex(std::list<glm::vec3> _cords);
 	public:
-		Shader shader;
+		GlowShader shader;
 		bool IRender() override;
 		bool IUpdate() override;
 		bool IInit() override;

@@ -1,5 +1,4 @@
 #pragma once
-#include <glm/ext/vector_float3.hpp>
 #ifndef SHADER_H
 #define SHADER_H
 
@@ -9,6 +8,7 @@
 #include "object.h"
 #include "Vector3.h"
 
+#include <glm/ext/vector_float3.hpp>
 #include <string>
 #include <fstream>
 #include <sstream>
@@ -21,7 +21,6 @@ class Shader
 		unsigned int fragment;
 		unsigned int geometry;
 		unsigned int tesselation;
-
 
 		int success;
 		char infoLog[512];
@@ -60,7 +59,7 @@ class Shader
 		void CompileShader(const char* vShaderCode, const char* fShaderCode, const char* gShaderCode);
 		void CompileShader(const char* vShaderCode, const char* fShaderCode);
 		void CompileShader();
-			void BindToVertices(const glm::vec3 vertices);
+		void BindToVertices(const glm::vec3 vertices);
 
 
 		std::string vertexPath;
