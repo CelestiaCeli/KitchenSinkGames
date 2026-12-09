@@ -8,7 +8,7 @@ void Subject::AddObserver(Observer* observer)
 	}
 	catch(char* error)
 	{
-		Logger::GetInstance().Log(LogType::WARNING, LogContent::SUBJECT_FAILED);
+		Logger::GetInstance().Log(LogType::WARNING, LogContent::WARNING_SUBJECT_FAILED);
 	}
 
 };
@@ -21,7 +21,7 @@ void Subject::RemoveObserver(Observer* observer)
 	}
 	catch(std::string error)
 	{
-		Logger::GetInstance().Log(LogType::WARNING, LogContent::SUBJECT_FAILED);
+		Logger::GetInstance().Log(LogType::WARNING, LogContent::WARNING_SUBJECT_FAILED);
 	}
 }
 

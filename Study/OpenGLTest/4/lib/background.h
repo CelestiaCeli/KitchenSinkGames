@@ -2,6 +2,7 @@
 #ifndef __BACKGROUND_H__
 #define __BACKGROUND_H__
 
+#include <glm/ext/vector_float3.hpp>
 
 #include "ext/glfw-src/deps/glad/gl.h"
 #include "ext/glfw-src/include/GLFW/glfw3.h"
@@ -19,7 +20,7 @@ class Background : public VisualObject
 		float previousColor;
 		ButtonToggler* colorToggler;
 		const float CHANGE_AMT = 0.1;
-		struct Vector3 currColor = { 0, 0, 0 };
+		glm::vec3 currColor = { 0, 0, 0 };
 	public:
 		bool IInit() override;
 		bool IUpdate() override;

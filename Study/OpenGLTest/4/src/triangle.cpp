@@ -1,22 +1,21 @@
 #include "../lib/triangle.h"
 
-void Shape::SetVertex(std::list<Vector3> _cords)
+void Shape::SetVertex(std::list<glm::vec3> _cords)
 {
 	cords = _cords;
 }
 
 bool Shape::IInit()
 {
-  shader.CompileShader();
+	shader.CompileShader();
 	return true;
 }
 
 bool Shape::IRender()
 {
-
-  glUseProgram(shader.GetShaderProgram());
-  glBindVertexArray(shader.GetVAO());
-  glDrawArrays(GL_TRIANGLES, 0, 3);
+	glUseProgram(shader.shaderProgram);
+	glBindVertexArray(shader.VAO);
+	glDrawArrays(GL_TRIANGLES, 0, 3);
 	return true;
 }
 

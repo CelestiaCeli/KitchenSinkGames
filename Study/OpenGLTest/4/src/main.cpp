@@ -13,7 +13,7 @@ int main()
 		}
 		catch(std::string error)
 		{
-			Logger::GetInstance().Log(LogType::ERROR, LogContent::RENDER_CHAIN_ERROR);
+			Logger::GetInstance().Log(LogType::ERROR, LogContent::ERROR_RENDER_CHAIN);
 			return 1;
 		}
 	}

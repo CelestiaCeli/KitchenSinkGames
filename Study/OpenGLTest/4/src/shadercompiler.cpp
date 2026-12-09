@@ -18,7 +18,7 @@ bool ShaderCompiler::RecompileShaders()
 	}
 	catch(std::ifstream::failure e)
 	{
-		Logger::GetInstance().Log(LogType::WARNING, LogContent::ShaderCompiledFail);
+		Logger::GetInstance().Log(LogType::WARNING, LogContent::WARNING_ShaderCompiledFail);
 		return false;
 	}
 }

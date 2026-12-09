@@ -13,52 +13,62 @@ void Shader::CompileFragment(const char* _fShaderCode)
 	glGetShaderiv(fragment, GL_COMPILE_STATUS, &success);
 	if (!success)
 	{
-		Logger::GetInstance().Log(LogType::WARNING, LogContent::SHADER_FRAGMENT);
+		Logger::GetInstance().Log(LogType::WARNING, LogContent::ERROR_SHADER_FRAGMENT);
 	}
 }
 
 
 void Shader::CompileShader(const char* vShaderCode, const char* fShaderCode, const char* gShaderCode, const char* tShaderCode)
 {
-	CompileVertex(vShaderCode);
-	CompileFragment(fShaderCode);
-	CompileGeometry(gShaderCode);
+	CompileShader(vShaderCode, fShaderCode, gShaderCode);
+
+	Logger::GetInstance().Log(LogType::INFO, LogContent::INFO_TESSELATION_COMPILING);
 	CompileTesselator(tShaderCode);
 }
 
 void Shader::CompileShader(const char* vShaderCode, const char* fShaderCode)
 {
-  std::printf("compiling vertex shader\n");
+	Logger::GetInstance().Log(LogType::INFO, LogContent::INFO_VERTEX_COMPILING);
 	CompileVertex(vShaderCode);
-  std::printf("Compiling fragment shader\n");
+	Logger::GetInstance().Log(LogType::INFO, LogContent::INFO_FRAGMENT_COMPILING);
 	CompileFragment(fShaderCode);
 }
 
 void Shader::CompileShader(const char* vShaderCode, const char* fShaderCode, const char* gShaderCode)
 {
-	CompileVertex(vShaderCode);
-	CompileFragment(fShaderCode);
+	CompileShader(vShaderCode, fShaderCode);
+
+	Logger::GetInstance().Log(LogType::INFO, LogContent::ERROR_SHADER_GEOMETRY);
 	CompileGeometry(gShaderCode);
 }
 
 void Shader::CompileShader()
 {
-	if (fileReader.ValidFile(vertexPath.c_str()) && fileReader.ValidFile(fragmentPath.c_str()))
+	
+	if (fileReader.ValidFile(vertexPath.c_str()))
+		CompileVertex(vertexPath.c_str());
+	else
 	{
-		if (fileReader.ValidFile(geometryPath.c_str()))
-		{
-			if (fileReader.ValidFile(tesselatorPath.c_str()))
-			{
-        CompileShader(vertexPath.c_str(), fragmentPath.c_str(), geometryPath.c_str(), tesselatorPath.c_str());
-				return;
-			}
-      CompileShader(vertexPath.c_str(), fragmentPath.c_str(), geometryPath.c_str());
-			return;
-		}
-    CompileShader(vertexPath.c_str(), fragmentPath.c_str());
+		Logger::GetInstance().Log(LogType::WARNING, LogContent::WARNING_ShaderCompiledFail);
 		return;
 	}
-	return;
+
+	if (fileReader.ValidFile(fragmentPath.c_str()))
+		CompileFragment(fragmentPath.c_str());
+	else
+	{
+		Logger::GetInstance().Log(LogType::WARNING, LogContent::WARNING_ShaderCompiledFail);
+		return;
+	}
+
+	if (fileReader.ValidFile(geometryPath.c_str()))
+	{
+		CompileGeometry(geometryPath.c_str());
+		if (fileReader.ValidFile(tesselatorPath.c_str()))
+			CompileTesselator(tesselatorPath.c_str());
+	}
+
+	RenderConstructor();
 }
 
 void Shader::CompileVertex(const char* _vShaderCode)
@@ -73,7 +83,7 @@ void Shader::CompileVertex(const char* _vShaderCode)
 	glGetShaderiv(vertex, GL_COMPILE_STATUS, &success);
 	if (!success)
 	{
-		Logger::GetInstance().Log(LogType::WARNING, LogContent::SHADER_VERTEX);
+		Logger::GetInstance().Log(LogType::WARNING, LogContent::ERROR_SHADER_VERTEX);
 	}
 }
 
@@ -99,7 +109,7 @@ void Shader::SetFloat(const std::string &name, float value) const
 
 void Shader::SetInt(const std::string &name, int value) const
 {
-glUniform1f(glGetUniformLocation(ID, name.c_str()), value);
+	glUniform1f(glGetUniformLocation(ID, name.c_str()), value);
 }
 
 void Shader::RenderConstructor()
@@ -115,35 +125,39 @@ void Shader::RenderConstructor()
 	glGetProgramiv(shaderProgram, GL_LINK_STATUS, &success);
 	if (!success) {
 		glGetProgramInfoLog(shaderProgram, 512, NULL, infoLog);
-		Logger::GetInstance().Log(LogType::WARNING, LogContent::SHADER_LINK);
+		Logger::GetInstance().Log(LogType::WARNING, LogContent::WARNING_SHADER_LINK);
 	}
 
-  glUseProgram(shaderProgram);
-
-	glDeleteShader(vertex);
-	glDeleteShader(fragment);
-
-	glGenVertexArrays(1, &VAO);
-	glGenBuffers(1, &VBO);
-	glGenBuffers(1, &EBO);
-	glBindVertexArray(VAO);
-
-	glBindBuffer(GL_ARRAY_BUFFER, VBO);
-
-	glBindBuffer(GL_ELEMENT_ARRAY_BUFFER, EBO);
-
-
-	for(int currIndex = 0; currIndex < data.size(); currIndex++)
+	try
 	{
-		//glVertexAttribPointer(i, 3, GL_FLOAT, GL_FALSE, , (void*) :sizeof(float))
+		glDeleteShader(vertex);
+		glDeleteShader(fragment);
+
+		glGenVertexArrays(1, &VAO);
+		glGenBuffers(1, &VBO);
+		glBindVertexArray(VAO);
+
+		glBindBuffer(GL_ARRAY_BUFFER, VBO);
+		glBufferData(GL_ARRAY_BUFFER, sizeof(vertices), &vertices, GL_STATIC_DRAW);
+
+		glVertexAttribPointer(0, 3, GL_FLOAT, GL_FALSE, 3 * sizeof(float), (void*)0);
+		glEnableVertexAttribArray(0);
+		glBindBuffer(GL_ARRAY_BUFFER, 0);
+		glBindVertexArray(0);
+	}
+	catch(std::string error)
+	{
+		Logger::GetInstance().Log(LogType::WARNING, LogContent::WARNING_RENDER_CONSTRUCTION);
 	}
 
-	glVertexAttribPointer(0, 3, GL_FLOAT, GL_FALSE, 3 * sizeof(float), (void*)0);
-	glEnableVertexAttribArray(0);
-	glBindBuffer(GL_ARRAY_BUFFER, 0);
-	glBindVertexArray(0);
+}
 
-	//return shaderProgram;
+Shader::~Shader()
+{
+	glDeleteVertexArrays(1, &VAO);
+	glDeleteBuffers(1, &VBO);
+	glDeleteBuffers(1, &EBO);
+	glDeleteProgram(shaderProgram);
 }
 
 GLuint Shader::GetShaderProgram()

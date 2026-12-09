@@ -9,7 +9,7 @@ bool Window::IRender()
 	}
 	catch(const char* error)
 	{
-		Logger::GetInstance().Log(LogType::ERROR, LogContent::WindowRenderNULL);
+		Logger::GetInstance().Log(LogType::ERROR, LogContent::WARNING_WindowRenderNULL);
 		return false;
 	}
 }
@@ -45,7 +45,7 @@ Window::Window(int _WINDOW_HEIGHT, int _WINDOW_WIDTH)
 	WINDOW_WIDTH = _WINDOW_WIDTH;
 	if (!IInit())
 	{
-		Logger::GetInstance().Log(LogType::WARNING, LogContent::WINDOW_INIT_FAILED);
+		Logger::GetInstance().Log(LogType::WARNING, LogContent::ERROR_WINDOW_INIT_FAILED);
 	}
 }
 
@@ -58,7 +58,7 @@ bool Window::IInit()
 {
 	if (!glfwInit())
 	{
-		Logger::GetInstance().Log(LogType::ERROR, LogContent::GLFW_INIT_FAILED);
+		Logger::GetInstance().Log(LogType::ERROR, LogContent::ERROR_GLFW_INIT_FAILED);
 		return false;
 	};
 	glfwWindowHint(GLFW_CONTEXT_VERSION_MAJOR, 3);
@@ -69,7 +69,7 @@ bool Window::IInit()
 
 	if(window == NULL)
 	{
-		Logger::GetInstance().Log(LogType::ERROR, LogContent::WINDOW_INIT_FAILED);
+		Logger::GetInstance().Log(LogType::ERROR, LogContent::ERROR_WINDOW_INIT_FAILED);
 		glfwTerminate();
 		return false;
 	}
@@ -97,7 +97,7 @@ bool Window::IInit()
 		glfwSetFramebufferSizeCallback(window, framebuffer_size_callback);
 		if (!gladLoadGL((GLADloadfunc)glfwGetProcAddress)) 
 		{
-			Logger::GetInstance().Log(LogType::ERROR, LogContent::GLAD_INIT_FAILED);
+			Logger::GetInstance().Log(LogType::ERROR, LogContent::ERROR_GLAD_INIT_FAILED);
 			return false;
 		}
 	}

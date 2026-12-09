@@ -2,7 +2,6 @@
 
 bool RenderChain::IUpdate()
 {
-	//glfwPollEvents();
 	//Window logic
 	for(int i = 0; i < windows.size(); i++)
 	{
@@ -52,30 +51,29 @@ bool RenderChain::IInit()
 		//List of all classes in the game
 		windows.push_back(new Window(800, 600));
 		Shape* testShape = new Shape({ 
-					  Vector3(-0.5, -0.5, 0.0f),
-					  Vector3(0.5f, -0.5f, 0.0f),
-					  Vector3(0.0f, 0.5f, 0.0f)
+						glm::vec3(-0.5, -0.5, 0.0f),
+						glm::vec3(0.5f, -0.5f, 0.0f),
+						glm::vec3(0.0f, 0.5f, 0.0f)
 				}, windows.back());
 		
 		testShape->shader.vertexPath = "src/shaders/RGB.vs";
 		testShape->shader.fragmentPath = "src/shaders/RGB.fs";
-    	//testShape->IInit();
+    	testShape->IInit();
 
 		Background* background = new Background(windows.back());
 		background->IInit();
 
-		//Managing Observers
-	//	windows.back()->windowClosed.AddObserver(background);
-		//windows.back()->windowClosed.AddObserver(testShape);
 
-		//objects.push_back(testShape);
 		objects.push_back(background);
+		objects.push_back(testShape);
+		//objects.push_back(background);
 
 		glfwSwapBuffers(windows.back()->GetWindow());
 		return true;
 	}
 	catch(std::string error)
 	{
+		Logger::GetInstance().Log(LogType::ERROR, LogContent::ERROR_RENDERCHAIN_INIT_FAILED);
 		return false;
 	}
 }

@@ -3,9 +3,11 @@
 #define __SHADERCOMPILER_H__
 #include <string>
 #include <vector>
+#include <glm/ext/vector_float3.hpp>
 
 #include "log.h"
 #include "object.h"
+
 #include "shader.h"
 
 class ShaderCompiler : public Object

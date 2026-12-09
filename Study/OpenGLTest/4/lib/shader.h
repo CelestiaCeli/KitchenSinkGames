@@ -1,4 +1,5 @@
 #pragma once
+#include <glm/ext/vector_float3.hpp>
 #ifndef SHADER_H
 #define SHADER_H
 
@@ -21,15 +22,16 @@ class Shader
 		unsigned int geometry;
 		unsigned int tesselation;
 
-    	GLuint shaderProgram;
-		unsigned int VBO;
-		unsigned int VAO;
-		unsigned int EBO;
 
 		int success;
 		char infoLog[512];
+		const float vertices[9] = {
+        -0.5f, -0.5f, 0.0f, // left  
+         0.5f, -0.5f, 0.0f, // right 
+         0.0f,  0.5f, 0.0f  // top   
+		};
 
-		std::list<Vector3> data;
+		std::list<glm::vec3> data;
 
 		void CompileVertex(const char* _vShaderCode);
 		void CompileFragment(const char* _fShaderCode);
@@ -39,6 +41,13 @@ class Shader
 
 		FileReader fileReader;
 	public:
+
+    	GLuint shaderProgram;
+		unsigned int VBO;
+		unsigned int VAO;
+		unsigned int EBO;
+
+
 		unsigned int ID;
 
     	GLuint GetShaderProgram();
@@ -51,6 +60,7 @@ class Shader
 		void CompileShader(const char* vShaderCode, const char* fShaderCode, const char* gShaderCode);
 		void CompileShader(const char* vShaderCode, const char* fShaderCode);
 		void CompileShader();
+			void BindToVertices(const glm::vec3 vertices);
 
 
 		std::string vertexPath;
@@ -60,6 +70,7 @@ class Shader
 
 		bool Recompile() { return true; }
 		Shader() {}
+		~Shader();
 		Shader(const char* _vertexPath, const char* _fragmentPath)
 		{
 			vertexPath = _vertexPath;

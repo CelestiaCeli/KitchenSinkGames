@@ -22,7 +22,7 @@ std::string FileReader::ReadFile(const char* _filePath)
 	}
 	catch(std::string error)
 	{
-		Logger::GetInstance().Log(LogType::WARNING, LogContent::FILE_INVALID);
+		Logger::GetInstance().Log(LogType::WARNING, LogContent::WARNING_FILE_INVALID);
 		std::printf("%s\n", filePath.c_str());
 		return "null";
 	}

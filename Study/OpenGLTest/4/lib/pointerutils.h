@@ -14,7 +14,7 @@ static void DeletePointer(T* pointer)
 	}
 	catch(char* error)
 	{
-		Logger::GetInstance().Log(LogType::WARNING, LogContent::POINTER_DELETION_FAILED);
+		Logger::GetInstance().Log(LogType::WARNING, LogContent::WARNING_POINTER_DELETION_FAILED);
 	}
 }
 

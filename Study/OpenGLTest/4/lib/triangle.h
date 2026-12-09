@@ -12,15 +12,15 @@
 class Shape : public VisualObject
 {
 	private:
-		std::list<Vector3> cords;
+		std::list<glm::vec3> cords;
 		int GetArraySize();
-		void SetVertex(std::list<Vector3> _cords);
+		void SetVertex(std::list<glm::vec3> _cords);
 	public:
 		Shader shader;
 		bool IRender() override;
 		bool IUpdate() override;
 		bool IInit() override;
-		Shape(std::list<Vector3> _cords, Window* focusedWindow) : VisualObject(focusedWindow) {}
+		Shape(std::list<glm::vec3> _cords, Window* focusedWindow) : VisualObject(focusedWindow) {}
 		~Shape();
 };
 
