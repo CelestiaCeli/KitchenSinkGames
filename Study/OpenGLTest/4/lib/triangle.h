@@ -8,20 +8,23 @@
 #include "glowShader.h"
 #include "visualobject.h"
 #include "Vector3.h"
-#include <list>
 
 class Shape : public VisualObject
 {
-	private:
-		std::list<glm::vec3> cords;
-		int GetArraySize();
-		void SetVertex(std::list<glm::vec3> _cords);
+	protected:
+		float* cords;
+		int cordSize;
 	public:
 		GlowShader shader;
+		void OnVertexChange();
+		void SetVertex(float* _cords, int size);
+		void AddVertex(float* _cords, int size);
+		void ClearVertex();
 		bool IRender() override;
 		bool IUpdate() override;
 		bool IInit() override;
 		Shape(std::list<glm::vec3> _cords, Window* focusedWindow) : VisualObject(focusedWindow) {}
+		Shape(Window* focusedWindow) : VisualObject(focusedWindow) {}
 		~Shape();
 };
 

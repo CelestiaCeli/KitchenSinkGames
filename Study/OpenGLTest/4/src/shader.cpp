@@ -2,14 +2,13 @@
 
 void Shader::CompileFragment(const char* _fShaderCode)
 {
-  std::printf("Fragment Shader entered\n");
-  std::string fShaderCode = fileReader.ReadFile(_fShaderCode);
-  const char *fShaderCodeCStr = fShaderCode.c_str();
+  	std::string fShaderCode = fileReader.ReadFile(_fShaderCode);
+  	const char *fShaderCodeCStr = fShaderCode.c_str();
 	fragment = glCreateShader(GL_FRAGMENT_SHADER);
-  std::printf("%s\n^ fragment shader\n", fShaderCodeCStr);
 	glShaderSource(fragment, 1, &fShaderCodeCStr, NULL);
 	glCompileShader(fragment);
 
+	int success;
 	glGetShaderiv(fragment, GL_COMPILE_STATUS, &success);
 	if (!success)
 	{
@@ -24,6 +23,16 @@ void Shader::CompileShader(const char* vShaderCode, const char* fShaderCode, con
 
 	Logger::GetInstance().Log(LogType::INFO, LogContent::INFO_TESSELATION_COMPILING);
 	CompileTesselator(tShaderCode);
+}
+
+void Shader::ReceiveNewVertex(float* _cords, const int _cordSize)
+{
+	dataSize = _cordSize;
+	data = new float[_cordSize];
+	for(int i = 0; i < _cordSize; i++)
+	{
+		data[i] = _cords[i];
+	}
 }
 
 void Shader::CompileShader(const char* vShaderCode, const char* fShaderCode)
@@ -73,13 +82,13 @@ void Shader::CompileShader()
 
 void Shader::CompileVertex(const char* _vShaderCode)
 {
-  std::string vShaderCode = fileReader.ReadFile(_vShaderCode);
-  const char *vShaderCodeCStr = vShaderCode.c_str();
+  	std::string vShaderCode = fileReader.ReadFile(_vShaderCode);
+  	const char *vShaderCodeCStr = vShaderCode.c_str();
 
 	vertex = glCreateShader(GL_VERTEX_SHADER);
 	glShaderSource(vertex, 1, &vShaderCodeCStr, NULL);
 	glCompileShader(vertex);
-
+	int success;
 	glGetShaderiv(vertex, GL_COMPILE_STATUS, &success);
 	if (!success)
 		{
@@ -120,11 +129,10 @@ void Shader::RenderConstructor()
 	glLinkProgram(shaderProgram);
 
 	int success;
-	char infoLog[512];
 
 	glGetProgramiv(shaderProgram, GL_LINK_STATUS, &success);
-	if (!success) {
-		glGetProgramInfoLog(shaderProgram, 512, NULL, infoLog);
+	if (!success) 
+	{
 		Logger::GetInstance().Log(LogType::WARNING, LogContent::WARNING_SHADER_LINK);
 	}
 
@@ -138,7 +146,7 @@ void Shader::RenderConstructor()
 		glBindVertexArray(VAO);
 
 		glBindBuffer(GL_ARRAY_BUFFER, VBO);
-		glBufferData(GL_ARRAY_BUFFER, sizeof(vertices), &vertices, GL_STATIC_DRAW);
+		glBufferData(GL_ARRAY_BUFFER, sizeof(float) * dataSize, data, GL_STATIC_DRAW);
 
 		glVertexAttribPointer(0, 3, GL_FLOAT, GL_FALSE, 3 * sizeof(float), (void*)0);
 		glEnableVertexAttribArray(0);
@@ -162,20 +170,20 @@ Shader::~Shader()
 
 GLuint Shader::GetShaderProgram()
 {
-  return shaderProgram;
+	return shaderProgram;
 }
 
-unsigned int Shader::GetVAO()
+unsigned int* Shader::GetVAO()
 {
-  return VAO;
+	return &VAO;
 }
 
-unsigned int  Shader::GetVBO()
+unsigned int* Shader::GetVBO()
 {
-  return VBO;
+	return &VBO;
 }
 
-unsigned int Shader::GetEBO()
- {
-   return EBO;
+unsigned int* Shader::GetEBO()
+{
+	return &EBO;
 }

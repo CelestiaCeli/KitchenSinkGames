@@ -9,8 +9,9 @@
 
 class GlowShader : public Shader, public Object
 {
-	bool IInit() override;
-	double timeValue;
+	protected:
+		bool IInit() override;
+		double timeValue;
 	public:
 		~GlowShader() {}
 		GlowShader() : Shader(), Object() { IInit(); }

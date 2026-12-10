@@ -48,25 +48,38 @@ bool RenderChain::IInit()
 {
 	try
 	{
-		//List of all classes in the game
+
 		windows.push_back(new Window(800, 600));
-		Shape* testShape = new Shape({ 
-						glm::vec3(-0.5, -0.5, 0.0f),
-						glm::vec3(0.5f, -0.5f, 0.0f),
-						glm::vec3(0.0f, 0.5f, 0.0f)
-				}, windows.back());
-		
-		testShape->shader.vertexPath = "src/shaders/glow.vs";
-		testShape->shader.fragmentPath = "src/shaders/glow.fs";
-    	testShape->IInit();
 
 		Background* background = new Background(windows.back());
 		background->IInit();
-
-
 		objects.push_back(background);
+
+		//List of all classes in the game
+		Shape* testShape = new Shape(windows.back());
+		float glowingVecPoints[] = {
+			-0.5, -0.5, 0.0f,
+			0.5f, -0.5f, 0.0f,
+			0.0f, 0.5f, 0.0f,
+		};
+		int vecSize = sizeof(glowingVecPoints) / sizeof(glowingVecPoints[0]);
+		testShape->AddVertex(glowingVecPoints, vecSize);
+		testShape->shader.vertexPath = "src/shaders/glow.vs";
+		testShape->shader.fragmentPath = "src/shaders/glow.fs";
+    	testShape->IInit();
 		objects.push_back(testShape);
-		//objects.push_back(background);
+
+		Shape* testShape2 = new Shape(windows.back());
+		float glowingVecPoints2[] = {
+			0.5, 0.5, 0.0f,
+			-0.5f, 0.5f, 0.0f,
+			0.0f, -0.5f, 0.0f,
+		};
+		int vecSize2 = sizeof(glowingVecPoints2) / sizeof(glowingVecPoints2[0]);
+		testShape2->AddVertex(glowingVecPoints2, vecSize2);
+		testShape2->shader.vertexPath = "src/shaders/color.vs";
+		testShape2->shader.fragmentPath = "src/shaders/color.fs";
+		objects.push_back(testShape2);
 
 		glfwSwapBuffers(windows.back()->GetWindow());
 		return true;
