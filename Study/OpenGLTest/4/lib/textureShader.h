@@ -6,9 +6,8 @@
 
 class TextureShader : public Shader
 {
-	Texture texture;
-	GLenum downscaler;
-	GLenum upscaler;
+	GLenum downscaler = GL_NEAREST;
+	GLenum upscaler = GL_LINEAR;
 	
 	void AttributePointers() override;
 	void BufferData() override;
@@ -16,6 +15,7 @@ class TextureShader : public Shader
 	void StartingParameters() override;
 
 	public:
+		Texture texture;
 		~TextureShader();
 		TextureShader() : Shader() {}
 };

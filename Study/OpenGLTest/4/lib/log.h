@@ -42,6 +42,7 @@ namespace LogContent
 		INFO_GEOMETRY_COMPILING = "COMPILING GEOMETRY SHADER",
 		INFO_TESSELATION_COMPILING = "COMPILING TESSELATION SHADER",
 		WARNING_RENDER_CONSTRUCTION =  "The rendering constructor for a shader failed.",
+		WARNING_TEXTURE_LOAD = "There was a problem loading textures",
 		NUM_LOGCONTENT = "null";
 };
 

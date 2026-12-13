@@ -3,7 +3,7 @@
 #include <string>
 #include "ext/glfw-src/deps/glad/gl.h"
 #include "vertex.h"
-#include "stblib.h"
+#include "log.h"
 
 class Texture : Vertex
 {
@@ -17,6 +17,9 @@ class Texture : Vertex
 		void ReceiveNewVertex(float* _cords, const int cordSize);
 	public:
 		GLenum GetImageType();
+		void SetWidth(int _width);
+		void SetWidthAndHeight(int _width, int _height);
+		void SetHeight(int _height);
 		Texture(std::string _imagePath) { imagePath = _imagePath; }
 		bool RetrieveImage();
 		Texture() {}

@@ -9,6 +9,8 @@ void TextureShader::AttributePointers()
 
 	glVertexAttribPointer(2, 2, GL_FLOAT, GL_FALSE, 8 * sizeof(float), (void*)(6 * sizeof(float)));
 	glEnableVertexAttribArray(2);
+
+	texture.RetrieveImage();
 }
 
 void TextureShader::StartingParameters()
@@ -19,7 +21,6 @@ void TextureShader::StartingParameters()
 	glTexParameteri(texture.GetImageType(), GL_TEXTURE_MIN_FILTER, downscaler);
 	glTexParameteri(texture.GetImageType(), GL_TEXTURE_MAG_FILTER, upscaler);
 
-	texture.RetrieveImage();
 }
 
 void TextureShader::GenerateBuffers()

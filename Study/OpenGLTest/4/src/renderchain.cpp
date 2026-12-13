@@ -58,6 +58,7 @@ bool RenderChain::IInit()
 		//List of all classes in the game
 		Shape* testShape = new Shape(windows.back());
 		testShape->shader = new TextureShader();
+		testShape->shader
 		float glowingVecPoints[] = {
 			0.5, 0.5, 0.0f,		1.0f, 0.0f, 0.0f,	1.0, 1.0f,
 			0.5f, -0.5f, 0.0f,	0.0f, 1.0f, 0.0f,	1.0f, 0.0f,
