@@ -25,23 +25,16 @@ void Shader::CompileShader(const char* vShaderCode, const char* fShaderCode, con
 	CompileTesselator(tShaderCode);
 }
 
-void Shader::ReceiveNewVertex(float* _cords, const int _cordSize)
-{
-	dataSize = _cordSize;
-	data = new float[_cordSize];
-	for(int i = 0; i < _cordSize; i++)
-	{
-		data[i] = _cords[i];
-	}
-}
-
 void Shader::CompileShader(const char* vShaderCode, const char* fShaderCode)
 {
+	StartingParameters();
 	Logger::GetInstance().Log(LogType::INFO, LogContent::INFO_VERTEX_COMPILING);
 	CompileVertex(vShaderCode);
 	Logger::GetInstance().Log(LogType::INFO, LogContent::INFO_FRAGMENT_COMPILING);
 	CompileFragment(fShaderCode);
 }
+
+void Shader::StartingParameters() {}
 
 void Shader::CompileShader(const char* vShaderCode, const char* fShaderCode, const char* gShaderCode)
 {
@@ -138,26 +131,37 @@ void Shader::RenderConstructor()
 
 	try
 	{
-		glDeleteShader(vertex);
-		glDeleteShader(fragment);
-
-		glGenVertexArrays(1, &VAO);
-		glGenBuffers(1, &VBO);
+		BufferData();
 		glBindVertexArray(VAO);
+		AttributePointers();
 
-		glBindBuffer(GL_ARRAY_BUFFER, VBO);
-		glBufferData(GL_ARRAY_BUFFER, sizeof(float) * dataSize, data, GL_STATIC_DRAW);
-
-		glVertexAttribPointer(0, 3, GL_FLOAT, GL_FALSE, 3 * sizeof(float), (void*)0);
-		glEnableVertexAttribArray(0);
-		glBindBuffer(GL_ARRAY_BUFFER, 0);
-		glBindVertexArray(0);
 	}
 	catch(std::string error)
 	{
 		Logger::GetInstance().Log(LogType::WARNING, LogContent::WARNING_RENDER_CONSTRUCTION);
 	}
 
+}
+
+void Shader::GenerateBuffers()
+{
+	glGenVertexArrays(1, &VAO);
+	glGenBuffers(1, &VBO);
+}
+
+void Shader::BufferData()
+{
+	glBindBuffer(GL_ARRAY_BUFFER, VBO);
+	glBufferData(GL_ARRAY_BUFFER, sizeof(float) * vertices.cordSize, vertices.cords, GL_STATIC_DRAW);
+}
+
+void Shader::AttributePointers()
+{
+	glVertexAttribPointer(0, 3, GL_FLOAT, GL_FALSE, 3 * sizeof(float), (void*)0);
+	glEnableVertexAttribArray(0);
+
+	glBindBuffer(GL_ARRAY_BUFFER, 0);
+	glBindVertexArray(0);
 }
 
 Shader::~Shader()

@@ -7,6 +7,8 @@
 #include "triangle.h"
 #include "glowShader.h"
 #include "background.h"
+#include "colorShader.h"
+#include "textureShader.h"
 #include <iostream>
 #include <vector>
 

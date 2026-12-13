@@ -1,7 +1,7 @@
 cmake_minimum_required(VERSION 4.1)
 project(OpenGLTest)
 include(FetchContent)
-set(FETCHCONTENT_BASE_DIR ${cmake_SOURCE_DIR}../lib/ext)
+set(FETCHCONTENT_BASE_DIR ${cmake_SOURCE_DIR}./lib/ext)
 set(DCMAKE_BUILD_TYPE Debug)
 message("installing outsourced libraries...")
 
@@ -19,13 +19,21 @@ FetchContent_Declare(
 	GIT_TAG e3c14f906127dea49ead20ff4d5878294d08b7ab
 )
 
+FetchContent_Declare(
+	stb
+	GIT_REPOSITORY https://github.com/nothings/stb.git
+	GIT_TAG 21866938dc8288aec83f31bb02e655a0d3847cd7
+)
+
 FetchContent_MakeAvailable(glad)
 FetchContent_MakeAvailable(glfw)
+FetchContent_MakeAvailable(stb)
 
 #Building glad since it is a manual tool
 
 add_subdirectory(${glad_SOURCE_DIR}/cmake glad_cmake)
 glad_add_library(glad_gl_core_33 REPRODUCIBLE API gl:core=3.3)
+
 
 message("Building program")
 
@@ -36,4 +44,6 @@ add_executable(OpenGLTest ${projectFiles}
 )
 
 #Linking all libraries to main application
-target_link_libraries(OpenGLTest glad_gl_core_33 glfw)
+target_link_libraries(OpenGLTest PRIVATE glfw)
+target_link_libraries(OpenGLTest PRIVATE glad_gl_core_33)
+

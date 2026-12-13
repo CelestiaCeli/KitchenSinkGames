@@ -8,6 +8,7 @@
 #include "object.h"
 #include "Vector3.h"
 
+#include "vertex.h"
 #include <glm/ext/vector_float3.hpp>
 #include <string>
 #include <fstream>
@@ -22,15 +23,18 @@ class Shader
 		void CompileGeometry(const char* _gShaderCode);
 		void CompileTesselator(const char* _tShaderCode);
 	protected:
+		Vertex vertices;
+		Vertex indices;
 		unsigned int vertex;
 		unsigned int fragment;
 		unsigned int geometry;
 		unsigned int tesselation;
 
-		float* data;
-		int dataSize;
-
 		void RenderConstructor();
+		virtual void BufferData();
+		virtual void AttributePointers();
+		virtual void GenerateBuffers();
+		virtual void StartingParameters();
 
 
     	GLuint shaderProgram;
@@ -69,7 +73,6 @@ class Shader
 		}
 
 
-		void ReceiveNewVertex(float* _cords, const int cordSize);
 		void SetBool(const std::string &name, bool value) const;
 		void SetInt(const std::string &name, int value) const;
 		void SetFloat(const std::string &name, float value) const;
