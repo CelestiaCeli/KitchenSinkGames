@@ -1,0 +1,77 @@
+#include "../lib/object.h"
+
+bool Object::IUpdate()
+{
+	for(int i = 0; i < children.size(); i++)
+	{
+		children[i]->IUpdate();
+	}
+	return true;
+}
+
+bool Object::IRender()
+{
+	for(int i = 0; i < children.size(); i++)
+	{
+		children[i]->IRender();
+	}
+	return true;
+}
+
+bool Object::IInit()
+{
+	for(int i = 0; i < children.size(); i++)
+	{
+		children[i]->IInit();
+	}
+	return true;
+}
+
+//Function not finished yet, do not use!!
+bool Object::RemoveFromChildren(Object* newObject)
+{
+		if (ChildExists(newObject))
+		{
+			children.erase(children.begin());
+			return true;
+		}
+		else
+		{
+			return false;
+		}
+}
+
+bool Object::AddToChildren(Object* newObject)
+{
+	try
+	{
+		children.push_back(newObject);
+		return true;
+	}
+	catch(char* error)
+	{
+		return false;
+	}
+}
+
+bool Object::ChildExists(Object* newObject)
+{
+		for(int i = 0; i < children.size(); i++)
+		{
+			if (children[i] == newObject)
+			{
+				return true;
+			}
+		}
+		return false;
+}
+
+bool Object::Loop()
+{
+	//Logic
+	if (!IUpdate()) { return false; }
+	//Render Objects
+	if (!IRender()) { return false; }
+
+	return true;
+}

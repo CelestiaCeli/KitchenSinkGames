@@ -12,6 +12,16 @@ void Texture::SetWidth(int _width)
 	width = _width;
 }
 
+bool Texture::SetImagePath(std::string _imagePath)
+{
+	if (pathValidator.ValidFile(_imagePath.c_str()))
+	{
+		imagePath = _imagePath;
+		return true;
+	}
+	return false;
+}
+
 void Texture::SetWidthAndHeight(int _width, int _height)
 {
 	SetWidth(_width);

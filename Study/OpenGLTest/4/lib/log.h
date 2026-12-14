@@ -43,6 +43,7 @@ namespace LogContent
 		INFO_TESSELATION_COMPILING = "COMPILING TESSELATION SHADER",
 		WARNING_RENDER_CONSTRUCTION =  "The rendering constructor for a shader failed.",
 		WARNING_TEXTURE_LOAD = "There was a problem loading textures",
+		WARNING_SHADER_RENDER = "Shader rendering failed",
 		NUM_LOGCONTENT = "null";
 };
 
@@ -52,7 +53,7 @@ class Logger
 		Logger() {}
 	public:
 		void Log(std::string type, std::string content);
-
+		void Log(std::string type, std::string content, std::string extra);
 		static Logger& GetInstance()
 		{
 			static Logger logger;

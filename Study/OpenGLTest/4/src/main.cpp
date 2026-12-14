@@ -2,13 +2,14 @@
 
 int main()
 {
-	if (RenderChain::GetInstance().IInit())
+	RenderChain* mainLoop = new RenderChain();
+	if (mainLoop->IInit())
 	{
 		try
 		{
-			while(RenderChain::GetInstance().WindowStatus())
+			while(mainLoop->windowCollection.WindowStatus())
 			{
-				RenderChain::GetInstance().GameplayLoop();
+				mainLoop->Loop();
 			}
 		}
 		catch(std::string error)

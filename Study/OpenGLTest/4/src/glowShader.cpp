@@ -17,6 +17,6 @@ bool GlowShader::IUpdate()
 
 bool GlowShader::IInit()
 {
-	RenderChain::GetInstance().AddToRenderChain(this);
+	//RenderChain::GetInstance().AddToRenderChain(this);
 	return true;
 }

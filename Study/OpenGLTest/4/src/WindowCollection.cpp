@@ -1,0 +1,29 @@
+#include "../lib/WindowCollection.h"
+
+bool WindowCollection::WindowStatus()
+{
+	/*
+	for (int i = 0; i < children.size(); i++) {
+		if (glfwWindowShouldClose(GetWindow(i)))
+			children.erase(children.begin() + i);
+	}
+	if (children.size() == 0)
+		//Close program, no windows are active.
+		return false;
+	else
+		return true;
+*/
+	return true;
+}
+
+bool WindowCollection::IInit()
+{
+	AddToChildren(new Window(800, 600));
+	this->Object::IInit();
+	return true;
+}
+
+Window* WindowCollection::GetWindow(int num)
+{
+	return dynamic_cast<Window*>(children[num]);
+}

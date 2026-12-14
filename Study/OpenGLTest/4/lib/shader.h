@@ -15,7 +15,17 @@
 #include <sstream>
 #include <list>
 
-class Shader
+enum SHADER_TYPES
+{
+	TYPE_FRAGMENT = 0,
+	TYPE_VERTEX,
+	TYPE_TESSELATOR,
+	TYPE_GEOMETRY,
+
+	TYPE_SHADER
+};
+
+class Shader : public Object
 {
 	private:
 		void CompileVertex(const char* _vShaderCode);
@@ -23,6 +33,7 @@ class Shader
 		void CompileGeometry(const char* _gShaderCode);
 		void CompileTesselator(const char* _tShaderCode);
 	protected:
+		char infoLog[1024];
 		Vertex vertices;
 		Vertex indices;
 		unsigned int vertex;
@@ -31,10 +42,14 @@ class Shader
 		unsigned int tesselation;
 
 		void RenderConstructor();
+		virtual void CheckCompileStatus(unsigned int shader, const SHADER_TYPES type);
 		virtual void BufferData();
 		virtual void AttributePointers();
 		virtual void GenerateBuffers();
 		virtual void StartingParameters();
+		virtual void LinkShaders();
+		virtual void LinkStatus();
+		virtual void BindArray();
 
 
     	GLuint shaderProgram;
@@ -48,6 +63,9 @@ class Shader
 
     	GLuint GetShaderProgram();
 
+		bool IInit() override;
+		bool IRender() override;
+		bool IUpdate() override;
 	  	unsigned int* GetVAO();
 	  	unsigned int* GetVBO();
 	  	unsigned int* GetEBO();

@@ -8,11 +8,57 @@ void Shader::CompileFragment(const char* _fShaderCode)
 	glShaderSource(fragment, 1, &fShaderCodeCStr, NULL);
 	glCompileShader(fragment);
 
+	CheckCompileStatus(fragment, TYPE_FRAGMENT);
+}
+
+bool Shader::IInit()
+{
+	CompileShader();
+	return true;
+}
+
+bool Shader::IRender()
+{
+	try
+	{
+		glUseProgram(GetShaderProgram());
+		glBindVertexArray(*GetVAO());
+		glDrawArrays(GL_TRIANGLES, 0, 3);
+		return true;
+	}
+	catch(char* error)
+	{
+		Logger::GetInstance().Log(LogType::WARNING, LogContent::WARNING_SHADER_RENDER, error);
+		return false;
+	}
+}
+
+
+void Shader::CheckCompileStatus(unsigned int shader, const SHADER_TYPES type)
+{
 	int success;
-	glGetShaderiv(fragment, GL_COMPILE_STATUS, &success);
+	glGetShaderiv(shader, GL_COMPILE_STATUS, &success);
 	if (!success)
 	{
-		Logger::GetInstance().Log(LogType::WARNING, LogContent::ERROR_SHADER_FRAGMENT);
+		glGetProgramInfoLog(shader, 1024, NULL, infoLog);
+
+		switch(type)
+		{
+			case(TYPE_FRAGMENT):
+				Logger::GetInstance().Log(LogType::WARNING, LogContent::ERROR_SHADER_FRAGMENT, infoLog);
+				break;
+			case(TYPE_VERTEX):
+				Logger::GetInstance().Log(LogType::WARNING, LogContent::ERROR_SHADER_VERTEX, infoLog);
+				break;
+			case(TYPE_TESSELATOR):
+				Logger::GetInstance().Log(LogType::WARNING, LogContent::WARNING_SHADER_TESSELATOR, infoLog);
+				break;
+			case(TYPE_GEOMETRY):
+				Logger::GetInstance().Log(LogType::WARNING, LogContent::ERROR_SHADER_GEOMETRY, infoLog);
+				break;
+			default:
+				break;
+		}
 	}
 }
 
@@ -81,12 +127,8 @@ void Shader::CompileVertex(const char* _vShaderCode)
 	vertex = glCreateShader(GL_VERTEX_SHADER);
 	glShaderSource(vertex, 1, &vShaderCodeCStr, NULL);
 	glCompileShader(vertex);
-	int success;
-	glGetShaderiv(vertex, GL_COMPILE_STATUS, &success);
-	if (!success)
-		{
-		Logger::GetInstance().Log(LogType::WARNING, LogContent::ERROR_SHADER_VERTEX);
-	}
+
+	CheckCompileStatus(vertex, TYPE_VERTEX);
 }
 
 void Shader::CompileGeometry(const char* gShaderCode)
@@ -114,25 +156,43 @@ void Shader::SetInt(const std::string &name, int value) const
 	glUniform1f(glGetUniformLocation(ID, name.c_str()), value);
 }
 
-void Shader::RenderConstructor()
+void Shader::LinkShaders()
 {
 	shaderProgram = glCreateProgram();
 	glAttachShader(shaderProgram, vertex);
 	glAttachShader(shaderProgram, fragment);
 	glLinkProgram(shaderProgram);
+	LinkStatus();
+	glDeleteShader(vertex);
+	glDeleteShader(fragment);
+}
 
+void Shader::LinkStatus()
+{
 	int success;
 
 	glGetProgramiv(shaderProgram, GL_LINK_STATUS, &success);
 	if (!success) 
 	{
-		Logger::GetInstance().Log(LogType::WARNING, LogContent::WARNING_SHADER_LINK);
+		glGetProgramInfoLog(shaderProgram, 1024, NULL, infoLog);
+		Logger::GetInstance().Log(LogType::WARNING, LogContent::WARNING_SHADER_LINK, infoLog);
 	}
+
+}
+
+void Shader::BindArray()
+{
+	glBindVertexArray(VAO);
+}
+
+void Shader::RenderConstructor()
+{
+	LinkShaders();
 
 	try
 	{
 		BufferData();
-		glBindVertexArray(VAO);
+		BindArray();
 		AttributePointers();
 
 	}

@@ -19,7 +19,7 @@ class Shape : public VisualObject
 		bool IRender() override;
 		bool IUpdate() override;
 		bool IInit() override;
-		Shape(Window* focusedWindow) : VisualObject(focusedWindow) {}
+		Shape(Window* focusedWindow, Shader* _shader) : VisualObject(focusedWindow) {}
 		~Shape();
 };
 
