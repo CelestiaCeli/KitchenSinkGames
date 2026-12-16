@@ -1,6 +1,7 @@
 #pragma once
 #ifndef __VERTEX_H__
 #define __VERTEX_H__
+#include <iostream>
 
 class Vertex
 {

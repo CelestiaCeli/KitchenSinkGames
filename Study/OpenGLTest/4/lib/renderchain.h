@@ -6,7 +6,7 @@
 #include "singleton.h"
 #include "object.h"
 #include "window.h"
-#include "triangle.h"
+#include "shape.h"
 #include "glowShader.h"
 #include "background.h"
 #include "colorShader.h"
@@ -19,7 +19,7 @@ class RenderChain : public Object
 		bool IUpdate() override;
 		bool IRender() override;
 	public:
-		WindowCollection windowCollection;
+		WindowCollection* windowCollection = new WindowCollection();
 		bool IInit() override;
 };
 

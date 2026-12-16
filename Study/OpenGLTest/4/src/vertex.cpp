@@ -8,6 +8,7 @@ bool Vertex::ReceiveNewVertex(float* _cords, const int _cordSize)
 		cords = new float[_cordSize];
 		for(int i = 0; i < _cordSize; i++)
 		{
+			std::cout << _cords[i];
 			cords[i] = _cords[i];
 		}
 		OnVertexChange();

@@ -44,6 +44,10 @@ namespace LogContent
 		WARNING_RENDER_CONSTRUCTION =  "The rendering constructor for a shader failed.",
 		WARNING_TEXTURE_LOAD = "There was a problem loading textures",
 		WARNING_SHADER_RENDER = "Shader rendering failed",
+		INFO_COMPILING_SHADER = "Compiling a shader...",
+		INFO_COMPILING_FRAGMENT = "Compiling Fragment Shader...",
+		INFO_COMPILING_VERTEX = "Compiling Vertex Shader...",
+		INFO_LINKING_SHADERS = "Now Linking Shaders...",
 		NUM_LOGCONTENT = "null";
 };
 

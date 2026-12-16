@@ -5,9 +5,9 @@
 class Singleton
 {
 	private:
-		Singleton();
+		Singleton() {}
 	protected:
-		~Singleton();
+		~Singleton() {}
 	public:
 		static Singleton& GetInstance();
 };

@@ -2,18 +2,21 @@
 
 bool WindowCollection::WindowStatus()
 {
-	/*
-	for (int i = 0; i < children.size(); i++) {
-		if (glfwWindowShouldClose(GetWindow(i)))
+	for (int i = 0; i < children.size(); i++) 
+	{
+		GLFWwindow* windowIndex = GetWindow(i)->GetWindow();
+		if (glfwWindowShouldClose(windowIndex))
 			children.erase(children.begin() + i);
 	}
 	if (children.size() == 0)
+	{
 		//Close program, no windows are active.
 		return false;
+	}
 	else
+	{
 		return true;
-*/
-	return true;
+	}
 }
 
 bool WindowCollection::IInit()

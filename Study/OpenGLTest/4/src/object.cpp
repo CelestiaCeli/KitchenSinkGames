@@ -13,7 +13,10 @@ bool Object::IRender()
 {
 	for(int i = 0; i < children.size(); i++)
 	{
-		children[i]->IRender();
+		if (!children[i]->IRender())
+		{	
+			return false;
+		}
 	}
 	return true;
 }
@@ -22,7 +25,10 @@ bool Object::IInit()
 {
 	for(int i = 0; i < children.size(); i++)
 	{
-		children[i]->IInit();
+		if (!children[i]->IInit())
+		{	
+			return false;
+		}
 	}
 	return true;
 }

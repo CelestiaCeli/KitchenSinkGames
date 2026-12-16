@@ -14,6 +14,7 @@
 #include <fstream>
 #include <sstream>
 #include <list>
+#include <iostream>
 
 enum SHADER_TYPES
 {
@@ -28,14 +29,14 @@ enum SHADER_TYPES
 class Shader : public Object
 {
 	private:
+		const bool DEBUG = true;
+
 		void CompileVertex(const char* _vShaderCode);
 		void CompileFragment(const char* _fShaderCode);
 		void CompileGeometry(const char* _gShaderCode);
 		void CompileTesselator(const char* _tShaderCode);
 	protected:
 		char infoLog[1024];
-		Vertex vertices;
-		Vertex indices;
 		unsigned int vertex;
 		unsigned int fragment;
 		unsigned int geometry;
@@ -59,6 +60,8 @@ class Shader : public Object
 		FileReader fileReader;
 	public:
 
+		Vertex vertices;
+		Vertex indices;
 		unsigned int ID;
 
     	GLuint GetShaderProgram();
@@ -84,10 +87,11 @@ class Shader : public Object
 		bool Recompile() { return true; }
 		Shader() {}
 		~Shader();
-		Shader(const char* _vertexPath, const char* _fragmentPath)
+		Shader(const char* _vertexPath, const char* _fragmentPath, float* _vertices, int _vertexSize)
 		{
 			vertexPath = _vertexPath;
 			fragmentPath = _fragmentPath;
+			vertices.ReceiveNewVertex(_vertices, _vertexSize);
 		}
 
 

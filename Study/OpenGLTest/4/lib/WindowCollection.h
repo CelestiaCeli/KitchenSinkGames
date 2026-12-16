@@ -1,7 +1,6 @@
 #pragma once
 #ifndef __WINDOW_COLLECTION_H__
 #define __WINDOW_COLLECTION_H__
-#include "CommonLibraries.h"
 #include "object.h"
 #include "window.h"
 

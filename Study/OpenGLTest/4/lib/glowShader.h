@@ -7,14 +7,14 @@
 
 #include <cmath>
 
-class GlowShader : public Shader, public Object
+class GlowShader : public Shader
 {
 	protected:
 		bool IInit() override;
-		double timeValue;
+		double timeValue = 0.0;
 	public:
 		~GlowShader() {}
-		GlowShader() : Shader(), Object() { IInit(); }
+		GlowShader(const char* _vertexPath, const char* _fragmentPath, float* _vertices, int _vertexSize) : Shader(_vertexPath, _fragmentPath,_vertices, _vertexSize) {}
 		bool IUpdate() override;
 		bool IRender() override;
 };

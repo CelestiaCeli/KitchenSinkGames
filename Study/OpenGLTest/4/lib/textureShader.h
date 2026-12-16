@@ -13,7 +13,6 @@ class TextureShader : public Shader
 	void BufferData() override;
 	void GenerateBuffers() override;
 	void StartingParameters() override;
-	bool IInit() override;
 
 	public:
 		Texture texture;

@@ -5,6 +5,7 @@ bool Window::IRender()
 	try
 	{
 		glfwSwapBuffers(window);
+		glfwPollEvents();
 		return true;
 	}
 	catch(const char* error)
@@ -27,7 +28,6 @@ Window::~Window()
 
 bool Window::IUpdate()
 {
-  glfwPollEvents();
 	if (glfwGetKey(window, GLFW_KEY_ESCAPE) == GLFW_PRESS)
 	{
 		glfwSetWindowShouldClose(window, true);
@@ -75,23 +75,6 @@ bool Window::IInit()
 	}
 	else
 	{
-		/*
-		if (!CreateGLFWWindow(window))	
-		{ 
-			Logger::GetInstance().Log(LogType::ERROR, LogContent::WINDOW_INIT_FAILED);
-
-			return false; 
-
-		}
-		*/
-/*
-		glfwMakeContextCurrent(window);
-		if (!gladLoadGL((GLADloadfunc)glfwGetProcAddress)) 
-		{
-			Logger::GetInstance().Log(LogType::ERROR, LogContent::GLAD_INIT_FAILED);
-			return false;
-		}
-		*/
 		glfwMakeContextCurrent(window);
 
 		glfwSetFramebufferSizeCallback(window, framebuffer_size_callback);

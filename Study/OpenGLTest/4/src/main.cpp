@@ -7,7 +7,7 @@ int main()
 	{
 		try
 		{
-			while(mainLoop->windowCollection.WindowStatus())
+			while(mainLoop->windowCollection->WindowStatus())
 			{
 				mainLoop->Loop();
 			}

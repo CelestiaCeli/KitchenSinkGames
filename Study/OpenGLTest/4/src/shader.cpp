@@ -2,6 +2,11 @@
 
 void Shader::CompileFragment(const char* _fShaderCode)
 {
+	if (DEBUG)
+	{
+		Logger::GetInstance().Log(LogType::INFO, LogContent::INFO_FRAGMENT_COMPILING);
+	}
+
   	std::string fShaderCode = fileReader.ReadFile(_fShaderCode);
   	const char *fShaderCodeCStr = fShaderCode.c_str();
 	fragment = glCreateShader(GL_FRAGMENT_SHADER);
@@ -14,6 +19,7 @@ void Shader::CompileFragment(const char* _fShaderCode)
 bool Shader::IInit()
 {
 	CompileShader();
+
 	return true;
 }
 
@@ -21,9 +27,10 @@ bool Shader::IRender()
 {
 	try
 	{
-		glUseProgram(GetShaderProgram());
-		glBindVertexArray(*GetVAO());
+		glUseProgram(shaderProgram);
+		glBindVertexArray(VAO);
 		glDrawArrays(GL_TRIANGLES, 0, 3);
+		glBindVertexArray(0);
 		return true;
 	}
 	catch(char* error)
@@ -67,16 +74,17 @@ void Shader::CompileShader(const char* vShaderCode, const char* fShaderCode, con
 {
 	CompileShader(vShaderCode, fShaderCode, gShaderCode);
 
-	Logger::GetInstance().Log(LogType::INFO, LogContent::INFO_TESSELATION_COMPILING);
 	CompileTesselator(tShaderCode);
 }
 
 void Shader::CompileShader(const char* vShaderCode, const char* fShaderCode)
 {
 	StartingParameters();
-	Logger::GetInstance().Log(LogType::INFO, LogContent::INFO_VERTEX_COMPILING);
+	if (DEBUG)
+		Logger::GetInstance().Log(LogType::INFO, LogContent::INFO_VERTEX_COMPILING);
 	CompileVertex(vShaderCode);
-	Logger::GetInstance().Log(LogType::INFO, LogContent::INFO_FRAGMENT_COMPILING);
+	if (DEBUG)
+		Logger::GetInstance().Log(LogType::INFO, LogContent::INFO_FRAGMENT_COMPILING);
 	CompileFragment(fShaderCode);
 }
 
@@ -86,7 +94,8 @@ void Shader::CompileShader(const char* vShaderCode, const char* fShaderCode, con
 {
 	CompileShader(vShaderCode, fShaderCode);
 
-	Logger::GetInstance().Log(LogType::INFO, LogContent::ERROR_SHADER_GEOMETRY);
+	if (DEBUG)
+		Logger::GetInstance().Log(LogType::INFO, LogContent::ERROR_SHADER_GEOMETRY);
 	CompileGeometry(gShaderCode);
 }
 
@@ -94,7 +103,9 @@ void Shader::CompileShader()
 {
 	
 	if (fileReader.ValidFile(vertexPath.c_str()))
+	{
 		CompileVertex(vertexPath.c_str());
+	}
 	else
 	{
 		Logger::GetInstance().Log(LogType::WARNING, LogContent::WARNING_ShaderCompiledFail);
@@ -121,6 +132,12 @@ void Shader::CompileShader()
 
 void Shader::CompileVertex(const char* _vShaderCode)
 {
+	if (DEBUG)
+	{
+		Logger::GetInstance().Log(LogType::INFO, LogContent::INFO_VERTEX_COMPILING);
+	}
+
+
   	std::string vShaderCode = fileReader.ReadFile(_vShaderCode);
   	const char *vShaderCodeCStr = vShaderCode.c_str();
 
@@ -158,12 +175,15 @@ void Shader::SetInt(const std::string &name, int value) const
 
 void Shader::LinkShaders()
 {
+	if (DEBUG)
+	{
+		Logger::GetInstance().Log(LogType::INFO, LogContent::INFO_LINKING_SHADERS);
+	}
 	shaderProgram = glCreateProgram();
 	glAttachShader(shaderProgram, vertex);
 	glAttachShader(shaderProgram, fragment);
 	glLinkProgram(shaderProgram);
 	LinkStatus();
-	glDeleteShader(vertex);
 	glDeleteShader(fragment);
 }
 
@@ -187,14 +207,15 @@ void Shader::BindArray()
 
 void Shader::RenderConstructor()
 {
+
 	LinkShaders();
 
 	try
 	{
-		BufferData();
+		GenerateBuffers();
 		BindArray();
+		BufferData();
 		AttributePointers();
-
 	}
 	catch(std::string error)
 	{
@@ -213,6 +234,11 @@ void Shader::BufferData()
 {
 	glBindBuffer(GL_ARRAY_BUFFER, VBO);
 	glBufferData(GL_ARRAY_BUFFER, sizeof(float) * vertices.cordSize, vertices.cords, GL_STATIC_DRAW);
+}
+
+bool Shader::IUpdate()
+{
+	return true;
 }
 
 void Shader::AttributePointers()

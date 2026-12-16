@@ -27,6 +27,7 @@ FetchContent_Declare(
 
 FetchContent_MakeAvailable(glad)
 FetchContent_MakeAvailable(glfw)
+
 FetchContent_MakeAvailable(stb)
 
 #Building glad since it is a manual tool
