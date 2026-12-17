@@ -29,6 +29,7 @@ enum SHADER_TYPES
 class Shader : public Object
 {
 	private:
+		Shader();
 		const bool DEBUG = true;
 
 		void CompileVertex(const char* _vShaderCode);
@@ -60,8 +61,8 @@ class Shader : public Object
 		FileReader fileReader;
 	public:
 
-		Vertex vertices;
-		Vertex indices;
+		Vertex<float> vertices;
+		Vertex<unsigned int> indices;
 		unsigned int ID;
 
     	GLuint GetShaderProgram();
@@ -85,7 +86,6 @@ class Shader : public Object
 		std::string tesselatorPath;
 
 		bool Recompile() { return true; }
-		Shader() {}
 		~Shader();
 		Shader(const char* _vertexPath, const char* _fragmentPath, float* _vertices, int _vertexSize)
 		{

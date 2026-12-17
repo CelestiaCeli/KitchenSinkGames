@@ -3,7 +3,6 @@
 bool ButtonToggler::Toggle()
 {
 	locked = true;
-	std::cout << status << std::endl;
 	status = !status;
 	return true;
 }

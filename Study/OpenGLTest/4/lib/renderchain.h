@@ -7,6 +7,7 @@
 #include "object.h"
 #include "window.h"
 #include "shape.h"
+#include "textureShader.h"
 #include "glowShader.h"
 #include "background.h"
 #include "colorShader.h"

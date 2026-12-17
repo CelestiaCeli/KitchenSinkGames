@@ -6,19 +6,20 @@
 #include "filereader.h"
 #include "log.h"
 
-class Texture : Vertex
+class Texture
 {
 	protected:
-		std::string imagePath;
+		std::string imagePath = "data/img/opengltest.jpg";
 		int width;
 		int height;
-		GLenum imageType;
 		int nrChannels;
 		unsigned int texture;
 		FileReader pathValidator;
 		void ReceiveNewVertex(float* _cords, const int cordSize);
 	public:
+		GLenum imageType;
 		GLenum GetImageType();
+		unsigned int* GetTexture();
 		void SetWidth(int _width);
 		bool SetImagePath(std::string _imagePath);
 		void SetWidthAndHeight(int _width, int _height);
@@ -26,7 +27,7 @@ class Texture : Vertex
 		Texture(std::string _imagePath) { imagePath = _imagePath; }
 		bool RetrieveImage();
 		Texture() {}
-		~Texture();
+		~Texture() {}
 
 };
 

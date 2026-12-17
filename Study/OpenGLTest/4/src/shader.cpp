@@ -233,7 +233,7 @@ void Shader::GenerateBuffers()
 void Shader::BufferData()
 {
 	glBindBuffer(GL_ARRAY_BUFFER, VBO);
-	glBufferData(GL_ARRAY_BUFFER, sizeof(float) * vertices.cordSize, vertices.cords, GL_STATIC_DRAW);
+	glBufferData(GL_ARRAY_BUFFER, sizeof(typeof(vertices.cords)) * vertices.cordSize, vertices.cords, GL_STATIC_DRAW);
 }
 
 bool Shader::IUpdate()

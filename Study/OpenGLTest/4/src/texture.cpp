@@ -27,9 +27,14 @@ void Texture::SetWidthAndHeight(int _width, int _height)
 	SetWidth(_width);
 	SetHeight(_height);
 }
+unsigned int* Texture::GetTexture()
+{
+	return &texture;
+}
 
 bool Texture::RetrieveImage()
 {
+	stbi_set_flip_vertically_on_load(true);
 	glGenTextures(1, &texture);
 	glBindTexture(imageType, texture);
 	unsigned char *data = stbi_load(imagePath.c_str(), &width, &height, &nrChannels, 0);

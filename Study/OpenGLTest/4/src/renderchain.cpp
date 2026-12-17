@@ -19,9 +19,10 @@ bool RenderChain::IRender()
 bool RenderChain::IInit()
 {
 	float vertices[] = {
-    -0.5f, -0.5f, 0.0f,
-     0.5f, -0.5f, 0.0f,
-     0.0f,  0.5f, 0.0f
+     0.5f,  0.5f, 0.0f,   1.0f, 0.0f, 0.0f,   1.0f, 1.0f,
+     0.5f, -0.5f, 0.0f,   0.0f, 1.0f, 0.0f,   1.0f, 0.0f,
+    -0.5f, -0.5f, 0.0f,   0.0f, 0.0f, 1.0f,   0.0f, 0.0f,
+    -0.5f,  0.5f, 0.0f,   1.0f, 1.0f, 0.0f,   0.0f, 1.0f 
 	};  
 	int verticesSize = sizeof(vertices) / sizeof(vertices[0]);
 
@@ -29,7 +30,7 @@ bool RenderChain::IInit()
 	Window* firstWindow = windowCollection->GetWindow(0);
 
 	AddToChildren(new Background(firstWindow));
-	AddToChildren(new Shape(new GlowShader("src/shaders/glow.vs", "src/shaders/glow.fs", vertices, verticesSize)));
+	AddToChildren(new Shape(new TextureShader("src/shaders/texture.vs", "src/shaders/texture.fs", vertices, verticesSize)));
 
 	this->Object::IInit();
 	return true;

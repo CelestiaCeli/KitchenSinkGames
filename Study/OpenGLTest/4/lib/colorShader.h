@@ -13,7 +13,7 @@ class ColorShader : public Shader
 		void AttributePointers() override;
 	public:
 		~ColorShader() {}
-		ColorShader() : Shader() {}
+		ColorShader(const char* _vertexPath, const char* _fragmentPath, float* _vertices, int _vertexSize) : Shader(_vertexPath, _fragmentPath,_vertices, _vertexSize) {}
 };
 
 #endif

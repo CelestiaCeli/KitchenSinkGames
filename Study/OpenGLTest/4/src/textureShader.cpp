@@ -1,25 +1,38 @@
 #include "../lib/textureShader.h"
 void TextureShader::AttributePointers()
 {
-	glVertexAttribPointer(0, 3, GL_FLOAT, GL_FALSE, 6 * sizeof(float), (void*)0);
+	glVertexAttribPointer(0, 3, GL_FLOAT, GL_FALSE, 8 * sizeof(float), (void*)0);
 	glEnableVertexAttribArray(0);
 
-	glVertexAttribPointer(1, 3, GL_FLOAT, GL_FALSE, 6 * sizeof(float), (void*)(3* sizeof(float)));
-	glEnableVertexAttribArray(0);
+	glVertexAttribPointer(1, 3, GL_FLOAT, GL_FALSE, 8 * sizeof(float), (void*)(3 * sizeof(float)));
+	glEnableVertexAttribArray(1);
 
 	glVertexAttribPointer(2, 2, GL_FLOAT, GL_FALSE, 8 * sizeof(float), (void*)(6 * sizeof(float)));
 	glEnableVertexAttribArray(2);
 
-	texture.RetrieveImage();
+}
+
+bool TextureShader::IInit()
+{
+	textureCollection.push_back(new Texture());
+	for ( Texture *texture: textureCollection )
+	{
+		texture->imageType = GL_TEXTURE_2D;
+		texture->RetrieveImage();
+	}
+	return this->Shader::IInit();
 }
 
 void TextureShader::StartingParameters()
 {
-	glTexParameteri(texture.GetImageType(), GL_TEXTURE_WRAP_S, GL_MIRRORED_REPEAT);
-	glTexParameteri(texture.GetImageType(), GL_TEXTURE_WRAP_T, GL_MIRRORED_REPEAT);
+	for ( Texture *texture: textureCollection )
+	{
+		glTexParameteri(texture->GetImageType(), GL_TEXTURE_WRAP_S, GL_MIRRORED_REPEAT);
+		glTexParameteri(texture->GetImageType(), GL_TEXTURE_WRAP_T, GL_MIRRORED_REPEAT);
 
-	glTexParameteri(texture.GetImageType(), GL_TEXTURE_MIN_FILTER, downscaler);
-	glTexParameteri(texture.GetImageType(), GL_TEXTURE_MAG_FILTER, upscaler);
+		glTexParameteri(texture->GetImageType(), GL_TEXTURE_MIN_FILTER, downscaler);
+		glTexParameteri(texture->GetImageType(), GL_TEXTURE_MAG_FILTER, upscaler);
+	}
 
 }
 
@@ -32,10 +45,28 @@ void TextureShader::GenerateBuffers()
 
 void TextureShader::BufferData()
 {
+	unsigned int _indices[] = {  
+        0, 1, 3, // first triangle
+        1, 2, 3  // second triangle
+    };
+	int _indicesSize = sizeof(_indices) / sizeof(_indices[0]);
+	indices.ReceiveNewVertex(_indices, _indicesSize);
 
 	glBindBuffer(GL_ARRAY_BUFFER, VBO);
-	glBufferData(GL_ARRAY_BUFFER, sizeof(float) * vertices.cordSize, vertices.cords, GL_STATIC_DRAW);
+	glBufferData(GL_ARRAY_BUFFER, sizeof(typeof(vertices.cords)) * vertices.cordSize, vertices.cords, GL_STATIC_DRAW);
 
 	glBindBuffer(GL_ELEMENT_ARRAY_BUFFER, EBO);
-	glBufferData(GL_ELEMENT_ARRAY_BUFFER, sizeof(float) * indices.cordSize, indices.cords, GL_STATIC_DRAW);
+	glBufferData(GL_ELEMENT_ARRAY_BUFFER, sizeof(typeof(indices.cords)) * indices.cordSize, indices.cords, GL_STATIC_DRAW);
+}
+
+bool TextureShader::IRender()
+{
+	for ( Texture *texture: textureCollection )
+		glBindTexture(GL_TEXTURE_2D, *texture->GetTexture());
+
+	glUseProgram(shaderProgram);
+	glBindVertexArray(VAO);
+	glDrawElements(GL_TRIANGLES, 6, GL_UNSIGNED_INT, 0);
+	glBindVertexArray(0);
+	return true;
 }

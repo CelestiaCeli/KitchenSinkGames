@@ -3,21 +3,24 @@
 #define __TEXTURE_SHADER__
 #include "shader.h"
 #include "texture.h"
+#include <vector>
 
 class TextureShader : public Shader
 {
 	GLenum downscaler = GL_NEAREST;
 	GLenum upscaler = GL_LINEAR;
-	
+
 	void AttributePointers() override;
 	void BufferData() override;
 	void GenerateBuffers() override;
 	void StartingParameters() override;
 
 	public:
-		Texture texture;
+		bool IRender() override;
+		bool IInit() override;
+		std::vector<Texture*> textureCollection;
 		~TextureShader();
-		TextureShader() : Shader() {}
+		TextureShader(const char* _vertexPath, const char* _fragmentPath, float* _vertices, int _vertexSize) : Shader(_vertexPath, _fragmentPath, _vertices, _vertexSize) {}
 };
 
 #endif
