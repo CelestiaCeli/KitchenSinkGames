@@ -1,4 +1,4 @@
-#include "../lib/textureShader.h"
+#include "../lib/textureShader.hpp"
 void TextureShader::AttributePointers()
 {
 	glVertexAttribPointer(0, 3, GL_FLOAT, GL_FALSE, 8 * sizeof(float), (void*)0);

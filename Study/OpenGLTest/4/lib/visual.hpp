@@ -1,9 +1,9 @@
 #pragma once
 #ifndef __VISUAL_H__
 #define __VISUAL_H__
-#include "observer.h"
-#include "window.h"
-#include "pointerutils.h"
+#include "observer.hpp"
+#include "window.hpp"
+#include "pointerutils.hpp"
 
 class Visual : public Observer
 {

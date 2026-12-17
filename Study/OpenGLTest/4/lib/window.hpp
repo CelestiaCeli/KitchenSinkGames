@@ -2,11 +2,10 @@
 #ifndef __WINDOW_H__
 #define __WINDOW_H__
 
-#include "CommonLibraries.h"
-
-#include "log.h"
-#include "object.h"
-#include "subject.h"
+#include "object.hpp"
+#define GLFW_INCLUDE_NONE
+#include "ext/glfw-src/include/GLFW/glfw3.h"
+#include "subject.hpp"
 
 class Window : public Object
 {

@@ -1,4 +1,5 @@
-#include "../lib/subject.h"
+#include "../lib/subject.hpp"
+#include "../lib/log.hpp"
 
 void Subject::AddObserver(Observer* observer)
 {

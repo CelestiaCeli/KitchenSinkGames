@@ -1,4 +1,6 @@
-#include "../lib/shadercompiler.h"
+#include "../lib/shadercompiler.hpp"
+#include "../lib/log.hpp"
+#include <fstream>
 
 bool ShaderCompiler::IInit()
 {

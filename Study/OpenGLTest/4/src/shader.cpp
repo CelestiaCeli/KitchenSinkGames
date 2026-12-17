@@ -1,4 +1,5 @@
-#include "../lib/shader.h"
+#include "../lib/shader.hpp"
+#include "../lib/log.hpp"
 
 void Shader::CompileFragment(const char* _fShaderCode)
 {

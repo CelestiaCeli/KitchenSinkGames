@@ -1,4 +1,4 @@
-#include "../lib/log.h"
+#include "../lib/log.hpp"
 
 void Logger::Log(std::string type, std::string content)
 {

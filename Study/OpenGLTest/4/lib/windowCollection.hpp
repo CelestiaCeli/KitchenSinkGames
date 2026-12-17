@@ -1,8 +1,8 @@
 #pragma once
 #ifndef __WINDOW_COLLECTION_H__
 #define __WINDOW_COLLECTION_H__
-#include "object.h"
-#include "window.h"
+#include "object.hpp"
+#include "window.hpp"
 
 class WindowCollection : public Object
 {

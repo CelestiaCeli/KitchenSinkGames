@@ -1,4 +1,4 @@
-#include "../lib/WindowCollection.h"
+#include "../lib/windowCollection.hpp"
 
 bool WindowCollection::WindowStatus()
 {

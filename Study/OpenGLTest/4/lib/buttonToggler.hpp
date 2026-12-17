@@ -2,8 +2,7 @@
 #ifndef __TOGGLER_H__
 #define __TOGGLER_H__
 
-#include "visualobject.h"
-#include <iostream>
+#include "visualObject.hpp"
 
 class ButtonToggler : public VisualObject
 {

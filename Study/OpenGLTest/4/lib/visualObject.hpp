@@ -2,11 +2,9 @@
 #ifndef __VISUAL_OBJECT__
 #define __VISUAL_OBJECT__
 
-#include "object.h"
-#include "Visual.h"
-#include "observer.h"
-#include "window.h"
-#include "pointerutils.h"
+#include "object.hpp"
+#include "visual.hpp"
+#include "window.hpp"
 
 class VisualObject : public Object, public Visual
 {

@@ -2,15 +2,14 @@
 #ifndef __RENDERCHAIN_H__
 #define __RENDERCHAIN_H__
 
-#include "WindowCollection.h"
-#include "singleton.h"
-#include "object.h"
-#include "window.h"
-#include "shape.h"
-#include "textureShader.h"
-#include "glowShader.h"
-#include "background.h"
-#include "colorShader.h"
+#include "windowCollection.hpp"
+#include "object.hpp"
+#include "window.hpp"
+#include "shape.hpp"
+#include "textureShader.hpp"
+#include "glowShader.hpp"
+#include "background.hpp"
+#include "colorShader.hpp"
 #include <iostream>
 #include <vector>
 

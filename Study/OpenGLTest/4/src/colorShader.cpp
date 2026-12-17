@@ -1,4 +1,4 @@
-#include "../lib/colorShader.h"
+#include "../lib/colorShader.hpp"
 
 void ColorShader::AttributePointers()
 {

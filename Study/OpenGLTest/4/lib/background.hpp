@@ -1,16 +1,19 @@
 #pragma once
+
+#ifndef __GL_LIB__
+#define __GL_LIB__
+#include "ext/glfw-src/deps/glad/gl.h"
+#endif
+
+
 #ifndef __BACKGROUND_H__
 #define __BACKGROUND_H__
 
 #include <glm/ext/vector_float3.hpp>
 
-#include "ext/glfw-src/deps/glad/gl.h"
-#include "ext/glfw-src/include/GLFW/glfw3.h"
-
-#include "visualobject.h"
-#include "Vector3.h"
-#include "buttonToggler.h"
-#include "window.h"
+#include "visualObject.hpp"
+#include "buttonToggler.hpp"
+#include "window.hpp"
 
 class Background : public VisualObject
 {

@@ -1,4 +1,5 @@
-#include "../lib/texture.h"
+#include "../lib/texture.hpp"
+#include "../lib/log.hpp"
 #define STB_IMAGE_IMPLEMENTATION
 #include "../lib/ext/stb-src/stb_image.h"
 

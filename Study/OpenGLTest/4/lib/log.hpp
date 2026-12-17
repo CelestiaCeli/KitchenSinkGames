@@ -48,6 +48,8 @@ namespace LogContent
 		INFO_COMPILING_FRAGMENT = "Compiling Fragment Shader...",
 		INFO_COMPILING_VERTEX = "Compiling Vertex Shader...",
 		INFO_LINKING_SHADERS = "Now Linking Shaders...",
+		WARNING_INIT_FONT_FAILED = "Initing Freefont library failed.",
+		WARNING_FONT_LOAD_FAILED = "Font loading failed",
 		NUM_LOGCONTENT = "null";
 };
 

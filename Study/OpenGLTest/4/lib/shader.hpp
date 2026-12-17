@@ -1,20 +1,19 @@
 #pragma once
+
+#ifndef __GL_LIB__
+#define __GL_LIB__
+#include "ext/glfw-src/deps/glad/gl.h"
+#endif
+
 #ifndef SHADER_H
 #define SHADER_H
 
-#include "ext/glfw-src/deps/glad/gl.h"
-#include "log.h"
-#include "filereader.h"
-#include "object.h"
-#include "Vector3.h"
+#include "filereader.hpp"
+#include "object.hpp"
 
-#include "vertex.h"
+#include "vertex.hpp"
 #include <glm/ext/vector_float3.hpp>
 #include <string>
-#include <fstream>
-#include <sstream>
-#include <list>
-#include <iostream>
 
 enum SHADER_TYPES
 {

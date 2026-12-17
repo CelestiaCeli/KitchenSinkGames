@@ -2,9 +2,7 @@
 #ifndef __SUBJECT_H__
 #define __SUBJECT_H__
 
-#include "observer.h"
-#include <string>
-#include "../lib/log.h"
+#include "observer.hpp"
 #include <forward_list>
 
 class Subject

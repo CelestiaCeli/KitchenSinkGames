@@ -1,7 +1,8 @@
-#include "../lib/renderchain.h"
+#include "../lib/renderchain.hpp"
 
 int main()
 {
+	
 	RenderChain* mainLoop = new RenderChain();
 	if (mainLoop->IInit())
 	{

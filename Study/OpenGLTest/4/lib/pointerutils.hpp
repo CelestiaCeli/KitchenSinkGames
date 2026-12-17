@@ -2,7 +2,7 @@
 #ifndef __POINTER_UTILS__
 #define __POINTER_UTILS__
 
-#include "log.h"
+#include "log.hpp"
 
 template <typename T>
 static void DeletePointer(T* pointer)

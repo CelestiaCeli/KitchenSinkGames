@@ -1,4 +1,4 @@
-#include "../lib/object.h"
+#include "../lib/object.hpp"
 
 bool Object::IUpdate()
 {

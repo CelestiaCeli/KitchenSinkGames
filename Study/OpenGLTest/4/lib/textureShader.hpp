@@ -1,8 +1,8 @@
 #pragma once
 #ifndef __TEXTURE_SHADER__
 #define __TEXTURE_SHADER__
-#include "shader.h"
-#include "texture.h"
+#include "shader.hpp"
+#include "texture.hpp"
 #include <vector>
 
 class TextureShader : public Shader

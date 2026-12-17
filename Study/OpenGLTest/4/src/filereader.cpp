@@ -1,4 +1,7 @@
-#include "../lib/filereader.h"
+#include "../lib/filereader.hpp"
+#include "../lib/log.hpp"
+#include <fstream>
+#include <sstream>
 
 std::string FileReader::ReadFile(const char* _filePath)
 {
@@ -58,5 +61,5 @@ bool FileReader::ValidFile(const char* _filePath)
 
 bool FileReader::ValidFile()
 {
-	ValidFile(filePath.c_str());
+	return ValidFile(filePath.c_str());
 }

@@ -1,4 +1,4 @@
-#include "../lib/buttonToggler.h"
+#include "../lib/buttonToggler.hpp"
 
 bool ButtonToggler::Toggle()
 {

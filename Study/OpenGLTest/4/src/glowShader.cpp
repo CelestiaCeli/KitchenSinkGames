@@ -1,4 +1,5 @@
-#include "../lib/glowShader.h"
+#include "../lib/glowShader.hpp"
+#include "../lib/ext/glfw-src/include/GLFW/glfw3.h"
 
 bool GlowShader::IRender()
 {

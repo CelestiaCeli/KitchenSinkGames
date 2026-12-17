@@ -1,9 +1,7 @@
 #pragma once
 #ifndef __COLOR_SHADER_H__
 #define __COLOR_SHADER_H__
-#include "shader.h"
-#include "object.h"
-#include "ext/glfw-src/include/GLFW/glfw3.h"
+#include "shader.hpp"
 
 #include <cmath>
 

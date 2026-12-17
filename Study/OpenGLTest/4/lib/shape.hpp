@@ -1,11 +1,14 @@
 #pragma once
+
+#ifndef __GL_LIB__
+#define __GL_LIB__
+#include "ext/glfw-src/deps/glad/gl.h"
+#endif
+
 #ifndef __SHAPE_H__
 #define __SHAPE_H__
-
-#include "ext/glfw-src/deps/glad/gl.h"
-#include "ext/glfw-src/include/GLFW/glfw3.h"
-#include "shader.h"
-#include "object.h"
+#include "shader.hpp"
+#include "object.hpp"
 
 class Shape : public Object
 {

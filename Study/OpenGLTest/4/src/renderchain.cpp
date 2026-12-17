@@ -1,4 +1,4 @@
-#include "../lib/renderchain.h"
+#include "../lib/renderchain.hpp"
 
 bool RenderChain::IUpdate()
 {

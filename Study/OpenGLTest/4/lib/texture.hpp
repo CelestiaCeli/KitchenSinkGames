@@ -1,10 +1,14 @@
+#pragma once
+
+#ifndef __GL_LIB__
+#define __GL_LIB__
+#include "ext/glfw-src/deps/glad/gl.h"
+#endif
+
 #ifndef __TEXTURE_H__
 #define __TEXTURE_H__
 #include <string>
-#include "ext/glfw-src/deps/glad/gl.h"
-#include "vertex.h"
-#include "filereader.h"
-#include "log.h"
+#include "filereader.hpp"
 
 class Texture
 {

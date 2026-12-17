@@ -1,4 +1,4 @@
-#include "../lib/singleton.h"
+#include "../lib/singleton.hpp"
 
 Singleton& Singleton::GetInstance()
 {

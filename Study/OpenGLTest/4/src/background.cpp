@@ -1,4 +1,4 @@
-#include "../lib/background.h"
+#include "../lib/background.hpp"
 
 bool Background::IUpdate()
 {

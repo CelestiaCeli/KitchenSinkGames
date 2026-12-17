@@ -1,4 +1,10 @@
-#include "../lib/window.h"
+#include "../lib/window.hpp"
+#include "../lib/log.hpp"
+
+#ifndef __GL_LIB__
+#define __GL_LIB__
+#include "../lib/ext/glfw-src/deps/glad/gl.h"
+#endif
 
 bool Window::IRender()
 {

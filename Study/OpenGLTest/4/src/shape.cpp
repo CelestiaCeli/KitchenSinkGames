@@ -1,4 +1,4 @@
-#include "../lib/shape.h"
+#include "../lib/shape.hpp"
 
 bool Shape::IInit()
 {
