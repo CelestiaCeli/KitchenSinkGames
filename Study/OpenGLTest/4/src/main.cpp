@@ -1,4 +1,5 @@
 #include "../lib/renderchain.hpp"
+#include "../lib/log.hpp"
 
 int main()
 {

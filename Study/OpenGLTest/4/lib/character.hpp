@@ -1,3 +1,6 @@
+#pragma once
+#ifndef __CHARATCER_H__
+#define __CHARACTER_H__
 #include <glm/vec2.hpp>
 
 struct Character
@@ -7,3 +10,4 @@ struct Character
 	glm::ivec2 bearing;
 	long advance;
 };
+#endif

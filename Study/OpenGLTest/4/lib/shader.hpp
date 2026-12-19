@@ -14,6 +14,7 @@
 #include "vertex.hpp"
 #include <glm/ext/vector_float3.hpp>
 #include <string>
+#include "dataTypes.hpp"
 
 enum SHADER_TYPES
 {
@@ -63,7 +64,7 @@ class Shader : public Object
 		Vertex<float> vertices;
 		Vertex<unsigned int> indices;
 		unsigned int ID;
-
+		DATA_TYPES vertexSize = VECTOR_3;
     	GLuint GetShaderProgram();
 
 		bool IInit() override;
@@ -92,7 +93,17 @@ class Shader : public Object
 			fragmentPath = _fragmentPath;
 			vertices.ReceiveNewVertex(_vertices, _vertexSize);
 		}
-
+		Shader(const char* _vertexPath, const char* _fragmentPath, Vertex<float> _vertices)
+		{
+			vertexPath = _vertexPath;
+			fragmentPath = _fragmentPath;
+			vertices.ReceiveNewVertex(_vertices.cords, _vertices.cordSize);
+		}
+		Shader(const char* _vertexPath, const char* _fragmentPath)
+		{
+			vertexPath = _vertexPath;
+			fragmentPath = _fragmentPath;
+		}
 
 		void SetBool(const std::string &name, bool value) const;
 		void SetInt(const std::string &name, int value) const;

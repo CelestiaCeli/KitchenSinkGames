@@ -1,4 +1,9 @@
 #include "../lib/renderchain.hpp"
+#include "../lib/window.hpp"
+#include "../lib/font.hpp"
+#include "../lib/fontShader.hpp"
+#include "../lib/background.hpp"
+
 
 bool RenderChain::IUpdate()
 {
@@ -28,9 +33,11 @@ bool RenderChain::IInit()
 
 	windowCollection->IInit();
 	Window* firstWindow = windowCollection->GetWindow(0);
+	Vertex<float> vertices2;
 
-	AddToChildren(new Background(firstWindow));
-	AddToChildren(new Shape(new TextureShader("src/shaders/texture.vs", "src/shaders/texture.fs", vertices, verticesSize)));
+	//AddToChildren(new Background(firstWindow));
+	AddToChildren(new Font(new FontShader("data/text/akasha/Akasha-Regular.ttf", "src/shaders/text.vs", "src/shaders/text.fs")));
+	//AddToChildren(new Shape(new TextureShader("src/shaders/texture.vs", "src/shaders/texture.fs", vertices, verticesSize)));
 
 	this->Object::IInit();
 	return true;

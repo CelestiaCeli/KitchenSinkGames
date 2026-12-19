@@ -1,0 +1,11 @@
+#pragma once
+
+enum DATA_TYPES
+{
+	FLOAT = 0,
+	VECTOR_1,
+	VECTOR_2,
+	VECTOR_3, 
+	VECTOR_4,
+	NUM_DATATYPES
+};

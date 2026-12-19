@@ -1,13 +1,13 @@
-/*
-
-#include "../lib/font.hpp"
+#include "../lib/fontShader.hpp"
+#include "../lib/log.hpp"
+#include <iostream>
 
 #ifndef __GL_LIB__
 #define __GL_LIB__
 #include "../lib/ext/glfw-src/deps/glad/gl.h"
 #endif
 
-bool font::IInit()
+bool FontShader::IInit()
 {
 	FT_Library ft;
 	if (FT_Init_FreeType(&ft))
@@ -74,19 +74,88 @@ bool font::IInit()
 
 	FT_Done_Face(face);
 	FT_Done_FreeType(ft);
+
+	if (this->Shader::IInit()) { return false; }
 	return true;
+}
+
+void FontShader::AttributePointers()
+{
+	glEnableVertexAttribArray(0);
+	glVertexAttribPointer(0, 4, GL_FLOAT, GL_FALSE, 4 * sizeof(float), 0);
+	glBindBuffer(GL_ARRAY_BUFFER, 0);
+	glBindVertexArray(0);
+}
+
+void FontShader::BufferData()
+{
+	glBindBuffer(GL_ARRAY_BUFFER, VBO);
+	glBufferData(GL_ARRAY_BUFFER, sizeof(float) * 6 * 4, NULL, GL_DYNAMIC_DRAW);
+}
+
+void FontShader::RenderText(Text _text)
+{
+	std::cout << "Rendering text";
+	glUseProgram(shaderProgram);
+	glUniform3f(glGetUniformLocation(shaderProgram, "textColor"), _text.color.x, _text.color.y,  _text.color.z);
+	glActiveTexture(GL_TEXTURE0);
+	glBindVertexArray(VAO);
+
+	std::string::const_iterator c;
+	for(c = _text.content.begin(); c != _text.content.end(); c++)
+	{
+		Character ch = characters[*c];
+
+		float xpos = _text.pos.x + ch.bearing.x * _text.scale;
+		float ypos = _text.pos.y + (ch.size.y - ch.bearing.y) * _text.scale;
+
+		float w = ch.size.x * _text.scale;
+		float h = ch.size.y * _text.scale;
+
+		float vertices[6][4] = {
+			{ xpos,	ypos + h,	0.0f,	0.0f },
+			{ xpos,	ypos, 0.0f, 1.0f },
+			{ xpos + w, ypos, 1.0f, 1.0f },
+
+			{ xpos, ypos + h, 0.0f, 0.0f },
+			{ xpos + w, ypos, 1.0f, 1.0f, },
+			{ xpos + w, ypos + h, 1.0f, 0.0f }
+		};
+
+		glBindTexture(GL_TEXTURE_2D, ch.textureID);
+
+		glBindBuffer(GL_ARRAY_BUFFER, VBO);
+		glBufferSubData(GL_ARRAY_BUFFER, 0, sizeof(vertices), vertices);
+		glBindBuffer(GL_ARRAY_BUFFER, 0);
+
+		glDrawArrays(GL_TRIANGLES, 0, 6);
+
+		_text.pos.x += (ch.advance >> 6) * _text.scale;
+	}
+
+	glBindVertexArray(0);
+	glBindTexture(GL_TEXTURE_2D, 0);
+}
+
+void FontShader::StartingParameters()
+{
+	glEnable(GL_BLEND);
+	glBlendFunc(GL_SRC_ALPHA, GL_ONE_MINUS_SRC_ALPHA);
 }
 
 bool FontShader::IUpdate()
 {
-
+	if (this->Object::IUpdate()) { return false; }
 	return true;
 }
-
-bool font::IRender()
+bool FontShader::IRender()
 {
-
+	Text text;
+	text.color = glm::vec3(0.5, 0.8f, 0.2f);
+	text.content = "Skibidi Toilet";
+	text.pos = glm::vec2(25.0f, 25.0f);
+	text.scale = 1.0f;
+	RenderText(text);
+	if (this->Object::IRender()) { return false; }
 	return true;
 }
-
-*/

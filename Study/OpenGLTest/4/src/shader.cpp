@@ -102,7 +102,7 @@ void Shader::CompileShader(const char* vShaderCode, const char* fShaderCode, con
 
 void Shader::CompileShader()
 {
-	
+	StartingParameters();
 	if (fileReader.ValidFile(vertexPath.c_str()))
 	{
 		CompileVertex(vertexPath.c_str());
@@ -244,7 +244,7 @@ bool Shader::IUpdate()
 
 void Shader::AttributePointers()
 {
-	glVertexAttribPointer(0, 3, GL_FLOAT, GL_FALSE, 3 * sizeof(float), (void*)0);
+	glVertexAttribPointer(0, vertexSize, GL_FLOAT, GL_FALSE, 3 * sizeof(float), (void*)0);
 	glEnableVertexAttribArray(0);
 
 	glBindBuffer(GL_ARRAY_BUFFER, 0);
