@@ -1,4 +1,5 @@
 #include "../lib/object.hpp"
+#include <memory>
 
 bool Object::IUpdate()
 {
@@ -34,7 +35,7 @@ bool Object::IInit()
 }
 
 //Function not finished yet, do not use!!
-bool Object::RemoveFromChildren(Object* newObject)
+bool Object::RemoveFromChildren(std::shared_ptr<Object> newObject)
 {
 		if (ChildExists(newObject))
 		{
@@ -47,7 +48,7 @@ bool Object::RemoveFromChildren(Object* newObject)
 		}
 }
 
-bool Object::AddToChildren(Object* newObject)
+bool Object::AddToChildren(std::shared_ptr<Object> newObject)
 {
 	try
 	{
@@ -60,7 +61,7 @@ bool Object::AddToChildren(Object* newObject)
 	}
 }
 
-bool Object::ChildExists(Object* newObject)
+	bool Object::ChildExists(std::shared_ptr<Object> newObject)
 {
 		for(int i = 0; i < children.size(); i++)
 		{

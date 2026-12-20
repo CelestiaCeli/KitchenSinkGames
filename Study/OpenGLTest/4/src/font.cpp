@@ -1,12 +1,10 @@
 #include "../lib/font.hpp"
-#include <iostream>
 
 bool Font::IInit()
 {
 	AddToChildren(shader);
 
 	if (!this->Object::IInit()) { return false; }
-	std::cout << shader << std::endl;
 	return true;
 }
 

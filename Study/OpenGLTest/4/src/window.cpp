@@ -10,7 +10,7 @@ bool Window::IRender()
 {
 	try
 	{
-		glfwSwapBuffers(window);
+		glfwSwapBuffers(window.get());
 		glfwPollEvents();
 		return true;
 	}
@@ -21,7 +21,7 @@ bool Window::IRender()
 	}
 }
 
-GLFWwindow* Window::GetWindow()
+std::shared_ptr<GLFWwindow> Window::GetWindow()
 {
 	return window;
 }
@@ -34,12 +34,12 @@ Window::~Window()
 
 bool Window::IUpdate()
 {
-	if (glfwGetKey(window, GLFW_KEY_ESCAPE) == GLFW_PRESS)
+	if (glfwGetKey(window.get(), GLFW_KEY_ESCAPE) == GLFW_PRESS)
 	{
-		glfwSetWindowShouldClose(window, true);
+		glfwSetWindowShouldClose(window.get(), true);
 		return false;
 	}
-	else if (glfwGetKey(window, GLFW_KEY_E) == GLFW_PRESS)
+	else if (glfwGetKey(window.get(), GLFW_KEY_E) == GLFW_PRESS)
 	{
 	}
 	return true;
@@ -71,7 +71,7 @@ bool Window::IInit()
 	glfwWindowHint(GLFW_CONTEXT_VERSION_MINOR, 3);
 	glfwWindowHint(GLFW_OPENGL_PROFILE, GLFW_OPENGL_CORE_PROFILE);
 
-	window = glfwCreateWindow(800, 600, "LearnOpenGL", NULL, NULL);
+	window.reset(glfwCreateWindow(800, 600, "LearnOpenGL", NULL, NULL));
 
 	if(window == NULL)
 	{
@@ -81,9 +81,9 @@ bool Window::IInit()
 	}
 	else
 	{
-		glfwMakeContextCurrent(window);
+		glfwMakeContextCurrent(window.get());
 
-		glfwSetFramebufferSizeCallback(window, framebuffer_size_callback);
+		glfwSetFramebufferSizeCallback(window.get(), framebuffer_size_callback);
 		if (!gladLoadGL((GLADloadfunc)glfwGetProcAddress)) 
 		{
 			Logger::GetInstance().Log(LogType::ERROR, LogContent::ERROR_GLAD_INIT_FAILED);

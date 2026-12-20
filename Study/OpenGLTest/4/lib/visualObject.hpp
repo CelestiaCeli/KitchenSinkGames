@@ -4,12 +4,13 @@
 
 #include "object.hpp"
 #include "visual.hpp"
+#include <memory>
 #include "window.hpp"
 
 class VisualObject : public Object, public Visual
 {
 	protected:
-		VisualObject(Window* window) : Visual(window) {}
+		VisualObject(std::shared_ptr<Window> window) : Visual(window) {}
 		~VisualObject() {}
 };
 

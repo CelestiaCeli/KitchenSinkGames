@@ -7,7 +7,7 @@
 class WindowCollection : public Object
 {
 	public:
-		Window* GetWindow(int num);
+		std::shared_ptr<Window> GetWindow(int num);
 		bool WindowStatus();
 		bool IInit() override;
 

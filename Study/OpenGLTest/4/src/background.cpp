@@ -3,11 +3,11 @@
 bool Background::IUpdate()
 {
 	glfwPollEvents();
-	if (glfwGetKey(focusedWindow->GetWindow(), GLFW_KEY_LEFT) == GLFW_PRESS)
+	if (glfwGetKey(focusedWindow->GetWindow().get(), GLFW_KEY_LEFT) == GLFW_PRESS)
 	{
 		currColor.x -= CHANGE_AMT;
 	}
-	if (glfwGetKey(focusedWindow->GetWindow(), GLFW_KEY_RIGHT) == GLFW_PRESS)
+	if (glfwGetKey(focusedWindow->GetWindow().get(), GLFW_KEY_RIGHT) == GLFW_PRESS)
 	{
 		currColor.x += CHANGE_AMT;
 	}

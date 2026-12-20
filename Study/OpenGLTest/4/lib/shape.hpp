@@ -1,5 +1,6 @@
 #pragma once
 
+#include <memory>
 #ifndef __GL_LIB__
 #define __GL_LIB__
 #include "ext/glfw-src/deps/glad/gl.h"
@@ -13,9 +14,9 @@
 class Shape : public Object
 {
 	public:
-		Shader* shader;
+		std::shared_ptr<Shader> shader;
 		bool IInit() override;
-		Shape(Shader* _shader) { shader = _shader; }
+		Shape(std::shared_ptr<Shader> _shader) { shader = _shader; }
 		~Shape();
 };
 

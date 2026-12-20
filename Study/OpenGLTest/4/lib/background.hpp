@@ -29,6 +29,6 @@ class Background : public VisualObject
 		bool IUpdate() override;
 		bool IRender() override;
 		~Background() {}
-		Background(Window* window) : VisualObject(window){}
+		Background(std::shared_ptr<Window> window) : VisualObject(window){}
 };
 #endif

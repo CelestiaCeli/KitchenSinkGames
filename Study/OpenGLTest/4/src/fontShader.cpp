@@ -1,6 +1,5 @@
 #include "../lib/fontShader.hpp"
 #include "../lib/log.hpp"
-#include <iostream>
 
 #ifndef __GL_LIB__
 #define __GL_LIB__
@@ -9,6 +8,8 @@
 
 bool FontShader::IInit()
 {
+	
+
 	FT_Library ft;
 	if (FT_Init_FreeType(&ft))
 	{
@@ -37,7 +38,7 @@ bool FontShader::IInit()
 	{
 		if (FT_Load_Char(face, c, FT_LOAD_RENDER))
 		{
-
+			Logger::GetInstance().Log(LogType::WARNING, LogContent::WARNING_FAILED_GLYPH_LOAD);
 			continue;
 		}
 
@@ -64,13 +65,13 @@ bool FontShader::IInit()
 		Character character = {
 			texture,
 			glm::ivec2(face->glyph->bitmap.width, face->glyph->bitmap.rows),
-			glm::ivec2(face->glyph->bitmap_left, face->glyph->bitmap_top),
-			face->glyph->advance.x
+			glm::ivec2(face->glyph->bitmap_left, face->glyph->bitmap_top), static_cast<unsigned int>(face->glyph->advance.x)
 		};
 
 		characters.insert(std::pair<char, Character>(c, character));
 		
 	}
+	glBindTexture(GL_TEXTURE_2D, 0);
 
 	FT_Done_Face(face);
 	FT_Done_FreeType(ft);
@@ -95,7 +96,6 @@ void FontShader::BufferData()
 
 void FontShader::RenderText(Text _text)
 {
-	std::cout << "Rendering text";
 	glUseProgram(shaderProgram);
 	glUniform3f(glGetUniformLocation(shaderProgram, "textColor"), _text.color.x, _text.color.y,  _text.color.z);
 	glActiveTexture(GL_TEXTURE0);
@@ -107,7 +107,7 @@ void FontShader::RenderText(Text _text)
 		Character ch = characters[*c];
 
 		float xpos = _text.pos.x + ch.bearing.x * _text.scale;
-		float ypos = _text.pos.y + (ch.size.y - ch.bearing.y) * _text.scale;
+		float ypos = _text.pos.y - (ch.size.y - ch.bearing.y) * _text.scale;
 
 		float w = ch.size.x * _text.scale;
 		float h = ch.size.y * _text.scale;

@@ -6,11 +6,21 @@
 #define GLFW_INCLUDE_NONE
 #include "ext/glfw-src/include/GLFW/glfw3.h"
 #include "subject.hpp"
+#include <memory>
+
+struct GLFWDestructor
+{
+	void operator()(GLFWwindow* ptr)
+	{
+		glfwDestroyWindow(ptr);
+	}
+};
+
 
 class Window : public Object
 {
 	private:
-    GLFWwindow* window;
+	std::shared_ptr<GLFWwindow, GLFWDestructor> window;
 	Window();
 	protected:
 		int WINDOW_HEIGHT = 800;
@@ -20,10 +30,9 @@ class Window : public Object
 	public:
 		Subject windowClosed;
 
-		GLFWwindow* GetWindow();
+		std::shared_ptr<GLFWwindow> GetWindow();
 		int viewport;
 		Window(int _WINDOW_HEIGHT, int _WINDOW_WIDTH);
-		~Window();
 		bool IInit() override;
 		bool IUpdate() override;
 		bool IRender() override;

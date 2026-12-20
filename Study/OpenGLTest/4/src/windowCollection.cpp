@@ -21,12 +21,12 @@ bool WindowCollection::WindowStatus()
 
 bool WindowCollection::IInit()
 {
-	AddToChildren(new Window(800, 600));
+	AddToChildren(std::make_shared<Window>(800, 600));
 	this->Object::IInit();
 	return true;
 }
 
-Window* WindowCollection::GetWindow(int num)
+std::shared_ptr<Window> WindowCollection::GetWindow(int num)
 {
-	return dynamic_cast<Window*>(children[num]);
+	return std::dynamic_pointer_cast<Window>(children[num]);
 }

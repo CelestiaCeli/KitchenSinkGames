@@ -3,20 +3,18 @@
 #define __VISUAL_H__
 #include "observer.hpp"
 #include "window.hpp"
-#include "pointerutils.hpp"
+#include <memory>
 
 class Visual : public Observer
 {
 	protected:
-		Window* focusedWindow;
-		Visual(Window* window) : focusedWindow(window), Observer("WindowWatcher") {}
+		std::shared_ptr<Window> focusedWindow;
+		Visual(std::shared_ptr<Window> window) : focusedWindow(window), Observer("WindowWatcher") {}
 		virtual void OnNotify() override
 		{
-			DeletePointer(focusedWindow);
 		}
 		~Visual()
 		{
-			DeletePointer(focusedWindow);
 		}
 };
 

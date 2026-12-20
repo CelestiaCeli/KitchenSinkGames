@@ -32,7 +32,7 @@ bool ButtonToggler::CheckStatus()
 {
 	glfwPollEvents();
 
-	bool state = glfwGetKey(focusedWindow->GetWindow(), keyCode);
+	bool state = glfwGetKey(focusedWindow->GetWindow().get(), keyCode);
 	if (!locked && state)
 	{
 		Toggle();
@@ -51,7 +51,7 @@ bool ButtonToggler::IRender() { return true; }
 bool ButtonToggler::IUpdate()
 {
 	CheckStatus();
-	bool state = glfwGetKey(focusedWindow->GetWindow(), keyCode);
+	bool state = glfwGetKey(focusedWindow->GetWindow().get(), keyCode);
 	if (locked && !state)
 	{
 		locked = false;
