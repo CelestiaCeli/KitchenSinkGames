@@ -20,7 +20,7 @@ struct GLFWDestructor
 class Window : public Object
 {
 	private:
-	std::shared_ptr<GLFWwindow, GLFWDestructor> window;
+	GLFWwindow* window;
 	Window();
 	protected:
 		int WINDOW_HEIGHT = 800;
@@ -30,12 +30,13 @@ class Window : public Object
 	public:
 		Subject windowClosed;
 
-		std::shared_ptr<GLFWwindow> GetWindow();
+		GLFWwindow* GetWindow();
 		int viewport;
 		Window(int _WINDOW_HEIGHT, int _WINDOW_WIDTH);
 		bool IInit() override;
 		bool IUpdate() override;
 		bool IRender() override;
+		~Window();
 
 };
 
