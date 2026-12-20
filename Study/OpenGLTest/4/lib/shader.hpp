@@ -52,7 +52,7 @@ class Shader : public Object
 		virtual void LinkShaders();
 		virtual void LinkStatus();
 		virtual void BindArray();
-
+		virtual bool BeforeLink();
 
     	GLuint shaderProgram;
 		unsigned int VBO;
@@ -63,9 +63,9 @@ class Shader : public Object
 
 		Vertex<float> vertices;
 		Vertex<unsigned int> indices;
-		unsigned int ID;
 		DATA_TYPES vertexSize = VECTOR_3;
     	GLuint GetShaderProgram();
+
 
 		bool IInit() override;
 		bool IRender() override;

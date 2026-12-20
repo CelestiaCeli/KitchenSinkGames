@@ -1,6 +1,10 @@
 #include "../lib/renderchain.hpp"
 #include "../lib/window.hpp"
 #include "../lib/background.hpp"
+#include "../lib/font.hpp"
+#include "../lib/fontShader.hpp"
+#include "../lib/shape.hpp"
+#include "../lib/textureShader.hpp"
 
 
 bool RenderChain::IUpdate()
@@ -34,8 +38,8 @@ bool RenderChain::IInit()
 	//Vertex<float> vertices2;
 
 	AddToChildren(std::make_shared<Background>(firstWindow));
-	//AddToChildren(new Font(new FontShader("data/text/akasha/Akasha-Regular.ttf", "src/shaders/text.vs", "src/shaders/text.fs")));
-	//AddToChildren(new Shape(new TextureShader("src/shaders/texture.vs", "src/shaders/texture.fs", vertices, verticesSize)));
+	AddToChildren(std::make_shared<Font>(std::make_shared<FontShader>("data/text/akasha/Akasha-Regular.ttf", "src/shaders/text.vs", "src/shaders/text.fs", firstWindow)));
+	//AddToChildren(std::make_shared<Shape>(std::make_shared<TextureShader>("src/shaders/texture.vs", "src/shaders/texture.fs", vertices, verticesSize)));
 
 	this->Object::IInit();
 	return true;

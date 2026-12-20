@@ -17,7 +17,7 @@ class Shape : public Object
 		std::shared_ptr<Shader> shader;
 		bool IInit() override;
 		Shape(std::shared_ptr<Shader> _shader) { shader = _shader; }
-		~Shape();
+		~Shape() {}
 };
 
 #endif

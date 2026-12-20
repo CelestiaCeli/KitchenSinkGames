@@ -19,7 +19,7 @@ class TextureShader : public Shader
 		bool IRender() override;
 		bool IInit() override;
 		std::vector<Texture*> textureCollection;
-		~TextureShader();
+		~TextureShader() {}
 		TextureShader(const char* _vertexPath, const char* _fragmentPath, float* _vertices, int _vertexSize) : Shader(_vertexPath, _fragmentPath, _vertices, _vertexSize) {}
 };
 

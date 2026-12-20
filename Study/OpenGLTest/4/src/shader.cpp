@@ -161,17 +161,17 @@ void Shader::CompileTesselator(const char* tShaderCode)
 
 void Shader::SetBool(const std::string &name, bool value) const
 {
-	glUniform1i(glGetUniformLocation(ID, name.c_str()), (int)value);
+	glUniform1i(glGetUniformLocation(shaderProgram, name.c_str()), (int)value);
 }
 
 void Shader::SetFloat(const std::string &name, float value) const
 {
-	glUniform1i(glGetUniformLocation(ID, name.c_str()), value);
+	glUniform1i(glGetUniformLocation(shaderProgram, name.c_str()), value);
 }
 
 void Shader::SetInt(const std::string &name, int value) const
 {
-	glUniform1f(glGetUniformLocation(ID, name.c_str()), value);
+	glUniform1f(glGetUniformLocation(shaderProgram, name.c_str()), value);
 }
 
 void Shader::LinkShaders()
@@ -206,11 +206,15 @@ void Shader::BindArray()
 	glBindVertexArray(VAO);
 }
 
+bool Shader::BeforeLink()
+{
+	return true;
+}
+
 void Shader::RenderConstructor()
 {
-
 	LinkShaders();
-
+	BeforeLink();
 	try
 	{
 		GenerateBuffers();

@@ -6,6 +6,16 @@
 #include "../lib/ext/glfw-src/deps/glad/gl.h"
 #endif
 
+int Window::Get_Width()
+{
+	return WINDOW_WIDTH;
+}
+
+int Window::Get_Height()
+{
+	return WINDOW_HEIGHT;
+}
+
 bool Window::IRender()
 {
 	try

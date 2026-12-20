@@ -1,5 +1,9 @@
 #include "../lib/fontShader.hpp"
 #include "../lib/log.hpp"
+#include "glm/ext/matrix_clip_space.hpp"
+#include "glm/ext/matrix_float4x4.hpp"
+#include <glm/gtc/type_ptr.hpp>
+#include <iostream>
 
 #ifndef __GL_LIB__
 #define __GL_LIB__
@@ -8,7 +12,16 @@
 
 bool FontShader::IInit()
 {
-	
+	if (this->Shader::IInit()) { return false; }
+	return true;
+}
+
+bool FontShader::BeforeLink()
+{
+	std::cout << static_cast<float>(focusedWindow->Get_Width()) << std::endl << static_cast<float>(focusedWindow->Get_Height()) << std::endl;
+	glm::mat4 projection = glm::ortho(0.0f, 800.0f, 0.0f, 600.0f);
+	glUseProgram(shaderProgram);
+	glUniformMatrix4fv(glGetUniformLocation(shaderProgram, "projection"),  1, GL_FALSE, glm::value_ptr(projection));
 
 	FT_Library ft;
 	if (FT_Init_FreeType(&ft))
@@ -59,24 +72,23 @@ bool FontShader::IInit()
 
 		glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_S, GL_CLAMP_TO_EDGE);
 		glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_T, GL_CLAMP_TO_EDGE);
-		glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MIN_FILTER, GL_LINEAR);
-		glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MAG_FILTER, GL_LINEAR);
+			glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MIN_FILTER, GL_LINEAR);
+	glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MAG_FILTER, GL_LINEAR);
 
-		Character character = {
-			texture,
-			glm::ivec2(face->glyph->bitmap.width, face->glyph->bitmap.rows),
-			glm::ivec2(face->glyph->bitmap_left, face->glyph->bitmap_top), static_cast<unsigned int>(face->glyph->advance.x)
-		};
+	Character character = {
+		texture,
+		glm::ivec2(face->glyph->bitmap.width, face->glyph->bitmap.rows),
+		glm::ivec2(face->glyph->bitmap_left, face->glyph->bitmap_top),
+		static_cast<unsigned int>(face->glyph->advance.x)
 
-		characters.insert(std::pair<char, Character>(c, character));
-		
+	};
+	characters.insert(std::pair<char, Character>(c, character));
 	}
 	glBindTexture(GL_TEXTURE_2D, 0);
 
 	FT_Done_Face(face);
 	FT_Done_FreeType(ft);
-
-	if (this->Shader::IInit()) { return false; }
+	std::cout << glGetError() << std::endl;
 	return true;
 }
 
@@ -88,11 +100,6 @@ void FontShader::AttributePointers()
 	glBindVertexArray(0);
 }
 
-void FontShader::BufferData()
-{
-	glBindBuffer(GL_ARRAY_BUFFER, VBO);
-	glBufferData(GL_ARRAY_BUFFER, sizeof(float) * 6 * 4, NULL, GL_DYNAMIC_DRAW);
-}
 
 void FontShader::RenderText(Text _text)
 {
@@ -100,7 +107,6 @@ void FontShader::RenderText(Text _text)
 	glUniform3f(glGetUniformLocation(shaderProgram, "textColor"), _text.color.x, _text.color.y,  _text.color.z);
 	glActiveTexture(GL_TEXTURE0);
 	glBindVertexArray(VAO);
-
 	std::string::const_iterator c;
 	for(c = _text.content.begin(); c != _text.content.end(); c++)
 	{
@@ -137,6 +143,13 @@ void FontShader::RenderText(Text _text)
 	glBindTexture(GL_TEXTURE_2D, 0);
 }
 
+void FontShader::BufferData()
+{
+	glBindBuffer(GL_ARRAY_BUFFER, VBO);
+	glBufferData(GL_ARRAY_BUFFER, sizeof(float) * 6 * 4, NULL, GL_DYNAMIC_DRAW);
+}
+
+
 void FontShader::StartingParameters()
 {
 	glEnable(GL_BLEND);
@@ -152,10 +165,11 @@ bool FontShader::IRender()
 {
 	Text text;
 	text.color = glm::vec3(0.5, 0.8f, 0.2f);
-	text.content = "Skibidi Toilet";
+	text.content = ":3 :3 :3 :3 :3 :3 :3 :3 :3 :3 :3 :3 :3 :3 :3 :3 :3 :3 :3 :3 :3 :3 :3 :3 :3 :3 :3 :3 :3 :3 :3 :3 :3 :3 :3 :3 :3 :3 :3 :3 :3 :3 :3 :3 :3 :3 :3 :3 :3 :3 :3 :3 :3 :3 :3 :3 :3 :3 :3 :3 :3 :3 :3 :3 :3 :3 ";
 	text.pos = glm::vec2(25.0f, 25.0f);
 	text.scale = 1.0f;
 	RenderText(text);
+		glBindVertexArray(0);
 	if (this->Object::IRender()) { return false; }
 	return true;
 }
