@@ -4,6 +4,7 @@
 #include "../lib/font.hpp"
 #include "../lib/fontShader.hpp"
 #include "../lib/shape.hpp"
+#include <iostream>
 #include "../lib/textureShader.hpp"
 
 
@@ -39,8 +40,7 @@ bool RenderChain::IInit()
 
 	AddToChildren(std::make_shared<Background>(firstWindow));
 	AddToChildren(std::make_shared<Font>(std::make_shared<FontShader>("data/text/akasha/Akasha-Regular.ttf", "src/shaders/text.vs", "src/shaders/text.fs", firstWindow)));
-	//AddToChildren(std::make_shared<Shape>(std::make_shared<TextureShader>("src/shaders/texture.vs", "src/shaders/texture.fs", vertices, verticesSize)));
-
+	AddToChildren(std::make_shared<Shape>(std::make_shared<TextureShader>("src/shaders/texture.vs", "src/shaders/texture.fs", vertices, verticesSize)));
 	this->Object::IInit();
 	return true;
 }

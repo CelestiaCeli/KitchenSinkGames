@@ -4,17 +4,19 @@
 #ifndef __FONT_SHADER_H__ 
 #define __FONT_SHADER_H__
 #include "freetype/freetype.h"
+#include <map>
+#include <string>
+
 #include "character.hpp"
 #include "shader.hpp"
-#include <string>
 #include "text.hpp"
-#include <map>
+
 class FontShader : public Shader
 {
 	protected:
 		std::shared_ptr<Window> focusedWindow;
 		FT_Library ft;
-		std::string fontPath;
+		void RenderText(std::shared_ptr<Text> _text);
 	public:
 		FontShader(std::string _fontPath, const char* vertexPath, const char* fragmentPath, std::shared_ptr<Window> _window) : Shader(vertexPath, fragmentPath) 		{ 
 			fontPath = _fontPath; 
@@ -28,6 +30,7 @@ class FontShader : public Shader
 		void AttributePointers() override;
 		bool BeforeLink() override;
 		void RenderText(Text _text);
+		std::shared_ptr<Text> textSpecifications;
 	
 	std::map<char, Character> characters;
 };

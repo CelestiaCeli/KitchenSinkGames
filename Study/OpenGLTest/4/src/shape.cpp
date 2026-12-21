@@ -1,5 +1,5 @@
 #include "../lib/shape.hpp"
-
+#include <iostream>
 bool Shape::IInit()
 {
 	AddToChildren(shader);

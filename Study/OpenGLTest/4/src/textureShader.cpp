@@ -1,4 +1,5 @@
 #include "../lib/textureShader.hpp"
+#include <iostream>
 void TextureShader::AttributePointers()
 {
 	glVertexAttribPointer(0, vertexSize, GL_FLOAT, GL_FALSE, 8 * sizeof(float), (void*)0);
@@ -15,8 +16,8 @@ void TextureShader::AttributePointers()
 
 bool TextureShader::IInit()
 {
-	textureCollection.push_back(new Texture());
-	for ( Texture *texture: textureCollection )
+	textureCollection.push_back(std::make_shared<Texture>());
+	for ( std::shared_ptr<Texture> texture: textureCollection )
 	{
 		texture->imageType = GL_TEXTURE_2D;
 		texture->RetrieveImage();
@@ -26,7 +27,7 @@ bool TextureShader::IInit()
 
 void TextureShader::StartingParameters()
 {
-	for ( Texture *texture: textureCollection )
+	for ( std::shared_ptr<Texture> texture: textureCollection )
 	{
 		glTexParameteri(texture->GetImageType(), GL_TEXTURE_WRAP_S, GL_MIRRORED_REPEAT);
 		glTexParameteri(texture->GetImageType(), GL_TEXTURE_WRAP_T, GL_MIRRORED_REPEAT);
@@ -34,11 +35,12 @@ void TextureShader::StartingParameters()
 		glTexParameteri(texture->GetImageType(), GL_TEXTURE_MIN_FILTER, downscaler);
 		glTexParameteri(texture->GetImageType(), GL_TEXTURE_MAG_FILTER, upscaler);
 	}
-
 }
 
 void TextureShader::GenerateBuffers()
 {
+
+	glUseProgram(shaderProgram);
 	glGenVertexArrays(1, &VAO);
 	glGenBuffers(1, &VBO);
 	glGenBuffers(1, &EBO);
@@ -62,12 +64,13 @@ void TextureShader::BufferData()
 
 bool TextureShader::IRender()
 {
-	for ( Texture *texture: textureCollection )
-		glBindTexture(GL_TEXTURE_2D, *texture->GetTexture());
-
 	glUseProgram(shaderProgram);
+	glBindBuffer(GL_ARRAY_BUFFER, VBO);
 	glBindVertexArray(VAO);
+	for ( std::shared_ptr<Texture> texture: textureCollection )
+		glBindTexture(GL_TEXTURE_2D, *texture->GetTexture());
 	glDrawElements(GL_TRIANGLES, 6, GL_UNSIGNED_INT, 0);
 	glBindVertexArray(0);
+		glBindBuffer(GL_ARRAY_BUFFER, 0);
 	return true;
 }

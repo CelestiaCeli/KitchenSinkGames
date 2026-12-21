@@ -51,6 +51,7 @@ namespace LogContent
 		WARNING_INIT_FONT_FAILED = "Initing Freefont library failed.",
 		WARNING_FONT_LOAD_FAILED = "Font loading failed.",
 		WARNING_FAILED_GLYPH_LOAD = "Failed to load glyph.",
+		ERROR_INIT_FAILED = "Warning: init failed! This is an integral part of the program!",
 		NUM_LOGCONTENT = "null";
 };
 

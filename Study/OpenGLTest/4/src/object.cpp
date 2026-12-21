@@ -1,5 +1,6 @@
 #include "../lib/object.hpp"
 #include <memory>
+#include "../lib/log.hpp"
 
 bool Object::IUpdate()
 {
@@ -28,6 +29,7 @@ bool Object::IInit()
 	{
 		if (!children[i]->IInit())
 		{	
+			Logger::GetInstance().Log(LogType::ERROR, LogContent::ERROR_INIT_FAILED);
 			return false;
 		}
 	}
