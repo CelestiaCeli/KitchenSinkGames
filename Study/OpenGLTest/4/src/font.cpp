@@ -3,10 +3,13 @@
 bool Font::IInit()
 {
 	AddToChildren(shader);
+	AddToChildren(textRenderer);
 
 	if (!this->Object::IInit()) { return false; }
 	return true;
 }
+
+
 
 bool Font::IRender()
 {

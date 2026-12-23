@@ -5,6 +5,7 @@
 #include "../lib/fontShader.hpp"
 #include "../lib/shape.hpp"
 #include <iostream>
+#include <memory>
 #include "../lib/textureShader.hpp"
 
 
@@ -36,6 +37,7 @@ bool RenderChain::IInit()
 
 	windowCollection->IInit();
 	std::shared_ptr<Window> firstWindow = windowCollection->GetWindow(0);
+	Text _text("This string works!", glm::vec2(0,0), 1.0, glm::vec3(1.0,1.0,1.0));
 	//Vertex<float> vertices2;
 
 	AddToChildren(std::make_shared<Background>(firstWindow));

@@ -9,5 +9,13 @@ struct Character
 	glm::ivec2 size;
 	glm::ivec2 bearing;
 	unsigned int advance;
+	Character(unsigned int _textureID, glm::ivec2 _size, glm::ivec2 _bearing, unsigned int _advance)
+	{
+		textureID = _textureID;
+		size = _size;
+		bearing = _bearing;
+		advance = _advance;
+	}
+	Character();
 };
 #endif

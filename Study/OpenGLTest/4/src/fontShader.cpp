@@ -70,17 +70,17 @@ bool FontShader::BeforeLink()
 
 		glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_S, GL_CLAMP_TO_EDGE);
 		glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_T, GL_CLAMP_TO_EDGE);
-			glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MIN_FILTER, GL_LINEAR);
-	glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MAG_FILTER, GL_LINEAR);
+		glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MIN_FILTER, GL_LINEAR);
+		glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MAG_FILTER, GL_LINEAR);
 
-	Character character = {
-		texture,
-		glm::ivec2(face->glyph->bitmap.width, face->glyph->bitmap.rows),
-		glm::ivec2(face->glyph->bitmap_left, face->glyph->bitmap_top),
-		static_cast<unsigned int>(face->glyph->advance.x)
+		Character character = {
+			texture,
+			glm::ivec2(face->glyph->bitmap.width, face->glyph->bitmap.rows),
+			glm::ivec2(face->glyph->bitmap_left, face->glyph->bitmap_top),
+			static_cast<unsigned int>(face->glyph->advance.x)
 
-	};
-	characters.insert(std::pair<char, Character>(c, character));
+		};
+		characters.insert(std::pair<char, Character>(c, character));
 	}
 	
 	glBindTexture(GL_TEXTURE_2D, 0);
@@ -103,44 +103,48 @@ void FontShader::AttributePointers()
 
 void FontShader::RenderText(std::shared_ptr<Text> _text)
 {
-	glUseProgram(shaderProgram);
-	glUniform3f(glGetUniformLocation(shaderProgram, "textColor"), _text.color.x, _text.color.y,  _text.color.z);
-	glActiveTexture(GL_TEXTURE0);
-	glBindVertexArray(VAO);
-	std::string::const_iterator c;
-	for(c = _text.content.begin(); c != _text.content.end(); c++)
+	try
 	{
-		Character ch = characters[*c];
+		glUseProgram(shaderProgram);
+		glUniform3f(glGetUniformLocation(shaderProgram, "textColor"), _text->color.x, _text->color.y,  _text->color.z);
+		glActiveTexture(GL_TEXTURE0);
+		glBindVertexArray(VAO);
+		std::string::const_iterator c;
+		for(c = _text->content.begin(); c != _text->content.end(); c++)
+		{
+			Character ch = characters[*c];
 
-		float xpos = _text.pos.x + ch.bearing.x * _text.scale;
-		float ypos = _text.pos.y - (ch.size.y - ch.bearing.y) * _text.scale;
+			float xpos = _text->pos.x + ch.bearing.x * _text->scale;
+			float ypos = _text->pos.y - (ch.size.y - ch.bearing.y) * _text->scale;
 
-		float w = ch.size.x * _text.scale;
-		float h = ch.size.y * _text.scale;
+			float w = ch.size.x * _text->scale;
+			float h = ch.size.y * _text->scale;
 
-		float vertices[6][4] = {
-			{ xpos,	ypos + h,	0.0f,	0.0f },
-			{ xpos,	ypos, 0.0f, 1.0f },
-			{ xpos + w, ypos, 1.0f, 1.0f },
+			float vertices[6][4] = {
+				{ xpos,	ypos + h,	0.0f,	0.0f },
+				{ xpos,	ypos, 0.0f, 1.0f },
+				{ xpos + w, ypos, 1.0f, 1.0f },
 
-			{ xpos, ypos + h, 0.0f, 0.0f },
-			{ xpos + w, ypos, 1.0f, 1.0f, },
-			{ xpos + w, ypos + h, 1.0f, 0.0f }
-		};
+				{ xpos, ypos + h, 0.0f, 0.0f },
+				{ xpos + w, ypos, 1.0f, 1.0f, },
+				{ xpos + w, ypos + h, 1.0f, 0.0f }
+			};
 
-		glBindTexture(GL_TEXTURE_2D, ch.textureID);
+			glBindTexture(GL_TEXTURE_2D, ch.textureID);
 
-		glBindBuffer(GL_ARRAY_BUFFER, VBO);
-		glBufferSubData(GL_ARRAY_BUFFER, 0, sizeof(vertices), vertices);
-		glBindBuffer(GL_ARRAY_BUFFER, 0);
+			glBindBuffer(GL_ARRAY_BUFFER, VBO);
+			glBufferSubData(GL_ARRAY_BUFFER, 0, sizeof(vertices), vertices);
+			glBindBuffer(GL_ARRAY_BUFFER, 0);
 
-		glDrawArrays(GL_TRIANGLES, 0, 6);
+			glDrawArrays(GL_TRIANGLES, 0, 6);
 
-		_text.pos.x += (ch.advance >> 6) * _text.scale;
+			_text->pos.x += (ch.advance >> 6) * _text->scale;
+		}
 	}
-
-	glBindVertexArray(0);
-	glBindTexture(GL_TEXTURE_2D, 0);
+	catch(char* error)
+	{
+		Logger::GetInstance().Log(LogType::WARNING, LogContent::WARNING_TEXT_RENDER_FAILED);
+	}
 }
 
 void FontShader::BufferData()
@@ -163,8 +167,11 @@ bool FontShader::IUpdate()
 }
 bool FontShader::IRender()
 {
-	RenderText(textSpecifications);
-	glBindVertexArray(0);
+	if (textSpecifications != nullptr)
+		RenderText(textSpecifications);
+	else
+		Logger::GetInstance().Log(LogType::WARNING, LogContent::WARNING_TEXT_RENDER_FAILED);
+
 	if (this->Object::IRender()) { return false; }
 	return true;
 }

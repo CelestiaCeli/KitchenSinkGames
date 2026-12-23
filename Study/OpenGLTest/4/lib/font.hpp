@@ -1,22 +1,24 @@
 #pragma once
-
-#include <memory>
 #ifndef __FONT_H__
 #define __FONT_H__
+#include <memory>
 #include "object.hpp"
 #include "text.hpp"
 #include "shader.hpp"
+#include "textRenderer.hpp"
+
 class Font : public Object
 {
 	protected:
 		std::shared_ptr<Shader> shader;
-
+		std::shared_ptr<TextRenderer> textRenderer;
 	public:
-		Font(std::shared_ptr<Shader> _shader) { shader = _shader; }
+		Font(std::shared_ptr<Shader> _shader, Text _text) 
+		{ 
+			shader = _shader; 
+		}
 		bool IInit() override;
-		Text text;
 		bool IRender() override;
-		void RenderText(Shader &s, std::string text, float x, float y, float scale, glm::vec3 color);
 		bool IUpdate() override;
 
 };
