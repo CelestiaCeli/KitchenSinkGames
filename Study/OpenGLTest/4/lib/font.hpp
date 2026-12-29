@@ -5,13 +5,14 @@
 #include "shape.hpp"
 #include "text.hpp"
 #include "shader.hpp"
-#include "textRenderer.hpp"
+#include <map>
+#include "character.hpp"
 
 class Font : public Shape
 {
 	protected:
-		std::shared_ptr<TextRenderer> textRenderer = std::make_shared<TextRenderer>();
 		std::shared_ptr<Text> txt;
+		std::map<char, Character> characters;
 	public:
 		Font(std::shared_ptr<Shader> _shader, std::shared_ptr<Text> _text) : Shape(_shader) {}
 		bool IInit() override;

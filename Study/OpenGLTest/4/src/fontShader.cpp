@@ -167,11 +167,6 @@ bool FontShader::IUpdate()
 }
 bool FontShader::IRender()
 {
-	if (textSpecifications != nullptr)
-		RenderText(textSpecifications);
-	else
-		Logger::GetInstance().Log(LogType::WARNING, LogContent::WARNING_TEXT_RENDER_FAILED);
-
 	if (this->Object::IRender()) { return false; }
 	return true;
 }

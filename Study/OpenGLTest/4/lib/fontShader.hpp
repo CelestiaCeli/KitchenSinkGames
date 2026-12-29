@@ -14,14 +14,12 @@
 class FontShader : public Shader
 {
 	protected:
-		std::shared_ptr<Window> focusedWindow;
 		FT_Library ft;
 		std::string fontPath;
 		void RenderText(std::shared_ptr<Text> _text);
 	public:
 		FontShader(std::string _fontPath, const char* vertexPath, const char* fragmentPath, std::shared_ptr<Window> _window) : Shader(vertexPath, fragmentPath) 		{ 
 			fontPath = _fontPath; 
-			focusedWindow = _window;
 		}
 		bool IInit() override;
 		bool IUpdate() override;
@@ -32,7 +30,6 @@ class FontShader : public Shader
 		bool BeforeLink() override;
 		void RenderText(Text _text);
 		~FontShader() {}
-		std::shared_ptr<Text> textSpecifications;
 		std::map<char, Character> characters;
 };
 

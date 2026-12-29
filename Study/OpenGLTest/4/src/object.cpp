@@ -2,32 +2,68 @@
 #include <memory>
 #include "../lib/log.hpp"
 
-bool Object::IUpdate()
+bool Object::Update()
 {
-	for(int i = 0; i < children.size(); i++)
+	if (!this->IUpdate()) { safe = false; }
+	for(int i = 0; i < components.size(); i++)
 	{
-		children[i]->IUpdate();
-	}
-	return true;
-}
-
-bool Object::IRender()
-{
-	for(int i = 0; i < children.size(); i++)
-	{
-		if (!children[i]->IRender())
+		if (!components[i]->Update())
 		{	
+			Logger::GetInstance().Log(LogType::ERROR, LogContent::ERROR_INIT_FAILED);
 			return false;
 		}
 	}
-	return true;
-}
 
-bool Object::IInit()
-{
 	for(int i = 0; i < children.size(); i++)
 	{
-		if (!children[i]->IInit())
+		if (!children[i]->Update())
+		{
+			safe = false;
+		}
+	}
+	return safe;
+}
+
+
+
+bool Object::Render()
+{
+	if (!this->IRender()) { safe = true; }
+	for(int i = 0; i < components.size(); i++)
+	{
+		if (!components[i]->Render())
+		{	
+			Logger::GetInstance().Log(LogType::ERROR, LogContent::ERROR_INIT_FAILED);
+			return false;
+		}
+	}
+
+	for(int i = 0; i < children.size(); i++)
+	{
+		if (!children[i]->Render())
+		{	
+			safe = false;
+		}
+	}
+	return safe;
+}
+
+bool Object::Init()
+{
+	if (!this->IInit()) { safe = false; }
+
+	for(int i = 0; i < components.size(); i++)
+	{
+		if (!components[i]->Init())
+		{	
+			Logger::GetInstance().Log(LogType::ERROR, LogContent::ERROR_INIT_FAILED);
+			return false;
+		}
+	}
+
+	for(int i = 0; i < children.size(); i++)
+	{
+		if (!children[i]->Init())
 		{	
 			Logger::GetInstance().Log(LogType::ERROR, LogContent::ERROR_INIT_FAILED);
 			return false;
@@ -36,12 +72,38 @@ bool Object::IInit()
 	return true;
 }
 
+unsigned int Object::GetID()
+{
+	return ID;
+}
+
 //Function not finished yet, do not use!!
 bool Object::RemoveFromChildren(std::shared_ptr<Object> newObject)
 {
-		if (ChildExists(newObject))
+	RemoveFromList(children, newObject);
+}
+
+bool Object::AddToChildren(std::shared_ptr<Object> newObject)
+{
+	AddToList(children, newObject);
+}
+
+bool Object::RemoveFromComponent(std::shared_ptr<Object> newObject)
+{
+	RemoveFromList(components, newObject);
+}
+
+bool Object::AddToComponent(std::shared_ptr<Object> newObject)
+{
+	AddToList(components, newObject);
+}
+
+template<typename T>
+bool Object::RemoveFromList(std::shared_ptr<T> list, std::shared_ptr<Object> newObject)
+{
+		if (EntryExists(list, newObject))
 		{
-			children.erase(children.begin());
+			list.erase(list.begin());
 			return true;
 		}
 		else
@@ -50,11 +112,12 @@ bool Object::RemoveFromChildren(std::shared_ptr<Object> newObject)
 		}
 }
 
-bool Object::AddToChildren(std::shared_ptr<Object> newObject)
+template<typename T>
+bool Object::AddToList(std::shared_ptr<T> list, std::shared_ptr<Object> newObject)
 {
 	try
 	{
-		children.push_back(newObject);
+		list.push_back(newObject);
 		return true;
 	}
 	catch(char* error)
@@ -63,11 +126,12 @@ bool Object::AddToChildren(std::shared_ptr<Object> newObject)
 	}
 }
 
-	bool Object::ChildExists(std::shared_ptr<Object> newObject)
+template<typename T>
+bool Object::EntryExists(std::vector<T> list, std::shared_ptr<Object> newObject)
 {
-		for(int i = 0; i < children.size(); i++)
+		for(int i = 0; i < list.size(); i++)
 		{
-			if (children[i] == newObject)
+			if (list[i] == newObject)
 			{
 				return true;
 			}
@@ -77,10 +141,11 @@ bool Object::AddToChildren(std::shared_ptr<Object> newObject)
 
 bool Object::Loop()
 {
+	safe = true;
 	//Logic
-	if (!IUpdate()) { return false; }
+	IUpdate();
 	//Render Objects
-	if (!IRender()) { return false; }
+	IRender();
 
-	return true;
+	return safe;
 }

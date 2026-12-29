@@ -2,8 +2,6 @@
 
 bool Font::IInit()
 {
-	AddToChildren(textRenderer);
-
 	if (!this->Shape::IInit()) { return false; }
 	return true;
 }
@@ -12,7 +10,6 @@ bool Font::IInit()
 
 bool Font::IRender()
 {
-	textRenderer->IRender();
 	this->Shape::IRender();
 	return true;
 }

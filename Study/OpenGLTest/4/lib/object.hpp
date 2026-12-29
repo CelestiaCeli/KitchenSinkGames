@@ -3,22 +3,48 @@
 #define __OBJECT_H__
 #include <vector>
 #include <memory>
+#include <cstdlib>
 
 class Object
 {
 	public:
- 	virtual bool IUpdate();
-	virtual bool IRender();
+ 	virtual bool IUpdate() { return true; }
+	virtual bool IRender() { return true; }
+	virtual bool IInit() { return true; }
+
 	virtual bool Loop();
-	virtual bool IInit();
-	virtual bool RemoveFromChildren(std::shared_ptr<Object> newObject);
-	virtual bool AddToChildren(std::shared_ptr<Object> newObject);
-	virtual bool ChildExists(std::shared_ptr<Object> newObject);
+
+	bool RemoveFromChildren(std::shared_ptr<Object> newObject);
+	bool AddToChildren(std::shared_ptr<Object> newObject);
+	bool AddToComponent(std::shared_ptr<Object> newObject);
+	bool RemoveFromComponent(std::shared_ptr<Object> newObject);
+
+	unsigned int GetID();
 	~Object() {}
 	protected:
+
+	template<typename T>
+	bool RemoveFromList(std::shared_ptr<T> list, std::shared_ptr<Object> newObject);
+	template<typename T>
+	bool AddToList(std::shared_ptr<T> list, std::shared_ptr<Object> newObject);
+	template<typename T>
+	bool EntryExists(std::vector<T> list, std::shared_ptr<Object> newObject);
+
+	bool safe;
+
 	unsigned int ID;
-	std::vector<std::shared_ptr<Object>> children;
-	Object() { IInit(); }
+
+	Object() { Init(); }
+
+	private:
+	// Components are the first step of any loop command and are focused on only modifying the existing object
+		std::vector<std::shared_ptr<Object>> components;
+	// Children are different instances that are seperate to the current object.
+		std::vector<std::shared_ptr<Object>> children;
+
+		bool Update();
+		bool Init();
+		bool Render();
 };
 
 #endif

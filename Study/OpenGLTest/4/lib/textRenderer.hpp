@@ -8,7 +8,7 @@ class TextRenderer : public Object
 {
 	std::shared_ptr<Text> textPtr;
 	protected:
-		bool RenderText(Text _text);
+		bool RenderText(Text* _text) { return true; }
 		bool RenderText();
 	public:
 		TextRenderer() {}

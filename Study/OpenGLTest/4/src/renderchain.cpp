@@ -4,6 +4,7 @@
 #include "../lib/font.hpp"
 #include "../lib/fontShader.hpp"
 #include "../lib/shape.hpp"
+#include "../lib/fontRenderer.hpp"
 #include <memory>
 #include "../lib/textureShader.hpp"
 
@@ -40,6 +41,11 @@ bool RenderChain::IInit()
 	//Vertex<float> vertices2;
 
 	AddToChildren(std::make_shared<Background>(firstWindow));
+
+	std::shared_ptr<Font> _newFont = std::make_shared<Font>(std::make_shared<FontShader>("data/text/akasha/Akasha-Regular.ttf", "src/shaders/text.vs", "src/shaders/text.fs", firstWindow), _Text);
+	std::shared_ptr<Object> _fontRenderer = std::make_shared<FontRenderer>();
+	_newFont->AddToChildren(_fontRenderer);
+
 	AddToChildren(std::make_shared<Font>(std::make_shared<FontShader>("data/text/akasha/Akasha-Regular.ttf", "src/shaders/text.vs", "src/shaders/text.fs", firstWindow), _Text));
 	AddToChildren(std::make_shared<Shape>(std::make_shared<TextureShader>("src/shaders/texture.vs", "src/shaders/texture.fs", vertices, verticesSize)));
 	this->Object::IInit();
