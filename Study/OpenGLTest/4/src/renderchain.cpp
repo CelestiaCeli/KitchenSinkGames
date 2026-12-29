@@ -4,7 +4,6 @@
 #include "../lib/font.hpp"
 #include "../lib/fontShader.hpp"
 #include "../lib/shape.hpp"
-#include <iostream>
 #include <memory>
 #include "../lib/textureShader.hpp"
 
@@ -37,11 +36,11 @@ bool RenderChain::IInit()
 
 	windowCollection->IInit();
 	std::shared_ptr<Window> firstWindow = windowCollection->GetWindow(0);
-	Text _text("This string works!", glm::vec2(0,0), 1.0, glm::vec3(1.0,1.0,1.0));
+	std::shared_ptr<Text> _Text = std::make_shared<Text>("This string works!", glm::vec2(0,0), 1.0, glm::vec3(1.0,1.0,1.0));
 	//Vertex<float> vertices2;
 
 	AddToChildren(std::make_shared<Background>(firstWindow));
-	AddToChildren(std::make_shared<Font>(std::make_shared<FontShader>("data/text/akasha/Akasha-Regular.ttf", "src/shaders/text.vs", "src/shaders/text.fs", firstWindow)));
+	AddToChildren(std::make_shared<Font>(std::make_shared<FontShader>("data/text/akasha/Akasha-Regular.ttf", "src/shaders/text.vs", "src/shaders/text.fs", firstWindow), _Text));
 	AddToChildren(std::make_shared<Shape>(std::make_shared<TextureShader>("src/shaders/texture.vs", "src/shaders/texture.fs", vertices, verticesSize)));
 	this->Object::IInit();
 	return true;

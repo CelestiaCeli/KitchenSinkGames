@@ -18,7 +18,8 @@ struct Text
 		scale = _scale;
 		color = _color;
 	}
-	Text();
+	Text() {}
+	~Text() {}
 };
 
 #endif

@@ -31,6 +31,7 @@ class FontShader : public Shader
 		void AttributePointers() override;
 		bool BeforeLink() override;
 		void RenderText(Text _text);
+		~FontShader() {}
 		std::shared_ptr<Text> textSpecifications;
 		std::map<char, Character> characters;
 };

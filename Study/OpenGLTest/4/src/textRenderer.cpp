@@ -4,7 +4,7 @@ bool TextRenderer::IRender()
 {
 	if (textPtr != nullptr)
 	{
-		RenderText();
+		RenderText(*textPtr.get());
 
 	}
 	return true;
@@ -14,17 +14,22 @@ bool TextRenderer::RenderText()
 {
 	if (textPtr != nullptr)
 	{
-		RenderText(textPtr);
+		RenderText(*textPtr.get());
 	}
-	else if (text != NULL)
-	{
-		RenderText(text);
-	}
+	return true;
+}
+
+bool TextRenderer::RenderText(Text _text)
+{
+
 	return true;
 }
 
 bool TextRenderer::SetText(Text _text)
 {
-	text = _text;
+	textPtr->color = _text.color;
+	textPtr->content = _text.content;
+	textPtr->pos = _text.pos;
+	textPtr->scale =  _text.scale;
 	return true;
 }

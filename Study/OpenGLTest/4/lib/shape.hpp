@@ -1,5 +1,6 @@
 #pragma once
 
+#include "transformation.hpp"
 #include <memory>
 #ifndef __GL_LIB__
 #define __GL_LIB__
@@ -15,6 +16,7 @@ class Shape : public Object
 {
 	public:
 		std::shared_ptr<Shader> shader;
+		Transformation transform;
 		bool IInit() override;
 		Shape(std::shared_ptr<Shader> _shader) { shader = _shader; }
 		~Shape() {}

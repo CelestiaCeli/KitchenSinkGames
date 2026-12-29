@@ -16,6 +16,7 @@ struct Character
 		bearing = _bearing;
 		advance = _advance;
 	}
-	Character();
+	Character() {}
+	~Character() {}
 };
 #endif
