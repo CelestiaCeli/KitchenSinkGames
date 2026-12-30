@@ -77,33 +77,48 @@ unsigned int Object::GetID()
 	return ID;
 }
 
+int Object::GetChildSize()
+{
+	return children.size();
+}
+
+int Object::GetComponentSize()
+{
+	return components.size();
+}
+
 //Function not finished yet, do not use!!
 bool Object::RemoveFromChildren(std::shared_ptr<Object> newObject)
 {
-	RemoveFromList(children, newObject);
+	return RemoveFromList(&children, newObject);
 }
 
 bool Object::AddToChildren(std::shared_ptr<Object> newObject)
 {
-	AddToList(children, newObject);
+	return AddToList(&children, newObject);
 }
 
 bool Object::RemoveFromComponent(std::shared_ptr<Object> newObject)
 {
-	RemoveFromList(components, newObject);
+	return RemoveFromList(&components, newObject);
 }
 
 bool Object::AddToComponent(std::shared_ptr<Object> newObject)
 {
-	AddToList(components, newObject);
+	return AddToList(&components, newObject);
 }
-
 template<typename T>
-bool Object::RemoveFromList(std::shared_ptr<T> list, std::shared_ptr<Object> newObject)
+bool Object::RemoveFromList(std::vector<T> *list, std::shared_ptr<Object> newObject)
+{
+	return true;
+}
+/*
+template<typename T>
+bool Object::RemoveFromList(std::vector<T> *list, std::shared_ptr<Object> newObject)
 {
 		if (EntryExists(list, newObject))
 		{
-			list.erase(list.begin());
+			list->erase(list->begin());
 			return true;
 		}
 		else
@@ -111,13 +126,13 @@ bool Object::RemoveFromList(std::shared_ptr<T> list, std::shared_ptr<Object> new
 			return false;
 		}
 }
-
+*/
 template<typename T>
-bool Object::AddToList(std::shared_ptr<T> list, std::shared_ptr<Object> newObject)
+bool Object::AddToList(std::vector<T> *list, std::shared_ptr<Object> newObject)
 {
 	try
 	{
-		list.push_back(newObject);
+		list->push_back(newObject);
 		return true;
 	}
 	catch(char* error)
@@ -125,11 +140,11 @@ bool Object::AddToList(std::shared_ptr<T> list, std::shared_ptr<Object> newObjec
 		return false;
 	}
 }
-
+/*
 template<typename T>
-bool Object::EntryExists(std::vector<T> list, std::shared_ptr<Object> newObject)
+bool Object::EntryExists(std::vector<T> *list, std::shared_ptr<Object> newObject)
 {
-		for(int i = 0; i < list.size(); i++)
+		for(int i = 0; i < list->size(); i++)
 		{
 			if (list[i] == newObject)
 			{
@@ -138,6 +153,7 @@ bool Object::EntryExists(std::vector<T> list, std::shared_ptr<Object> newObject)
 		}
 		return false;
 }
+*/
 
 bool Object::Loop()
 {

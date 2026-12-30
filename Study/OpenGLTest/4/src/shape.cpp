@@ -1,7 +1,7 @@
 #include "../lib/shape.hpp"
 bool Shape::IInit()
 {
-	AddToChildren(shader);
+	AddToComponent(shader);
 	this->Object::IInit();
 	return true;
 }
