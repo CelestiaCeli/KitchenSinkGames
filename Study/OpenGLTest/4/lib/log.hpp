@@ -41,6 +41,7 @@ namespace LogContent
 		INFO_FRAGMENT_COMPILING = "COMPILING FRAGMENT SHADER",
 		INFO_GEOMETRY_COMPILING = "COMPILING GEOMETRY SHADER",
 		INFO_TESSELATION_COMPILING = "COMPILING TESSELATION SHADER",
+		INFO_TESTING = "Testing Logger Functionality.",
 		WARNING_RENDER_CONSTRUCTION =  "The rendering constructor for a shader failed.",
 		WARNING_TEXTURE_LOAD = "There was a problem loading textures",
 		WARNING_SHADER_RENDER = "Shader rendering failed",
@@ -53,6 +54,9 @@ namespace LogContent
 		WARNING_FAILED_GLYPH_LOAD = "Failed to load glyph.",
 		ERROR_INIT_FAILED = "init failed! This is an integral part of the program!",
 		WARNING_TEXT_RENDER_FAILED = "Couldn't render text properly!",
+		WARNING_INIT_FAILED = "An object's init has failed!",
+		WARNING_RENDER_FAILED = "An object's render has failed!",
+		WARNING_UPDATE_FAILED = "An object's update has failed!",
 		NUM_LOGCONTENT = "null";
 };
 

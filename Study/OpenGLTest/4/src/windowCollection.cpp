@@ -6,7 +6,7 @@ bool WindowCollection::WindowStatus()
 	for (int i = 0; i < GetChildSize(); i++) 
 	{
 		GLFWwindow* windowIndex = GetWindow(i)->GetWindow();
-		if (glfwWindowShouldClose(windowIndex))
+		if (glfwWindowShouldClose(windowIndex) || GetWindow(i) == nullptr)
 			children.erase(children.begin() + i);
 	}
 	if (GetChildSize() == 0)
@@ -18,14 +18,6 @@ bool WindowCollection::WindowStatus()
 	{
 		return true;
 	}
-}
-
-bool WindowCollection::IInit()
-{
-	std::cout << AddToChildren(std::make_shared<Window>(800, 600));
-	std::cout << children.size();
-	this->Object::IInit();
-	return true;
 }
 
 std::shared_ptr<Window> WindowCollection::GetWindow(int num)

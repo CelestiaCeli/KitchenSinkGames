@@ -27,7 +27,7 @@ bool Window::IRender()
 	catch(const char* error)
 	{
 		Logger::GetInstance().Log(LogType::ERROR, LogContent::WARNING_WindowRenderNULL);
-		return false;
+		return true;
 	}
 }
 

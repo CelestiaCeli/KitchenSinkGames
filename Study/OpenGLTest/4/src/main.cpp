@@ -1,25 +1,14 @@
 #include "../lib/renderchain.hpp"
-#include "../lib/log.hpp"
 
 int main()
 {
-	
-	RenderChain* mainLoop = new RenderChain();
-	if (mainLoop->IInit())
+	std::unique_ptr<RenderChain> mainLoop = std::make_unique<RenderChain>();
+
+	do
 	{
-		try
-		{
-			while(mainLoop->windowCollection->WindowStatus())
-			{
-				mainLoop->Loop();
-			}
-		}
-		catch(std::string error)
-		{
-			Logger::GetInstance().Log(LogType::ERROR, LogContent::ERROR_RENDER_CHAIN);
-			return 1;
-		}
+		mainLoop->Loop();
 	}
+	while(mainLoop->windowCollection->WindowStatus());
 
 	return 0;
 }

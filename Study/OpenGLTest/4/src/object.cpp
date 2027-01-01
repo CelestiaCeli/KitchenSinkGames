@@ -4,13 +4,16 @@
 
 bool Object::Update()
 {
-	if (!this->IUpdate()) { safe = false; }
+	if (!IUpdate()) {
+		Logger::GetInstance().Log(LogType::WARNING, LogContent::WARNING_UPDATE_FAILED);
+		safe = false;
+	}
 	for(int i = 0; i < components.size(); i++)
 	{
 		if (!components[i]->Update())
 		{	
-			Logger::GetInstance().Log(LogType::ERROR, LogContent::ERROR_INIT_FAILED);
-			return false;
+			Logger::GetInstance().Log(LogType::WARNING, LogContent::WARNING_UPDATE_FAILED);
+			safe = false;
 		}
 	}
 
@@ -28,13 +31,17 @@ bool Object::Update()
 
 bool Object::Render()
 {
-	if (!this->IRender()) { safe = true; }
+	if (!IRender())
+	{
+		Logger::GetInstance().Log(LogType::WARNING, LogContent::WARNING_RENDER_FAILED);
+		safe = false;
+	}
 	for(int i = 0; i < components.size(); i++)
 	{
-		if (!components[i]->Render())
+		if (components[i]->Render() == false)
 		{	
-			Logger::GetInstance().Log(LogType::ERROR, LogContent::ERROR_INIT_FAILED);
-			return false;
+			Logger::GetInstance().Log(LogType::WARNING, LogContent::WARNING_RENDER_FAILED);
+			safe = false;
 		}
 	}
 
@@ -50,14 +57,18 @@ bool Object::Render()
 
 bool Object::Init()
 {
-	if (!this->IInit()) { safe = false; }
+	initialized = true;
+	if (!this->IInit()) { 
+		Logger::GetInstance().Log(LogType::WARNING, LogContent::WARNING_INIT_FAILED);
+		safe = false; 
+	}
 
 	for(int i = 0; i < components.size(); i++)
 	{
 		if (!components[i]->Init())
 		{	
-			Logger::GetInstance().Log(LogType::ERROR, LogContent::ERROR_INIT_FAILED);
-			return false;
+			Logger::GetInstance().Log(LogType::WARNING, LogContent::WARNING_INIT_FAILED);
+			safe = false;
 		}
 	}
 
@@ -65,8 +76,8 @@ bool Object::Init()
 	{
 		if (!children[i]->Init())
 		{	
-			Logger::GetInstance().Log(LogType::ERROR, LogContent::ERROR_INIT_FAILED);
-			return false;
+			Logger::GetInstance().Log(LogType::WARNING, LogContent::WARNING_INIT_FAILED);
+			safe = false;
 		}
 	}
 	return true;
@@ -157,11 +168,15 @@ bool Object::EntryExists(std::vector<T> *list, std::shared_ptr<Object> newObject
 
 bool Object::Loop()
 {
+	if (!initialized)
+		Init();
 	safe = true;
 	//Logic
-	IUpdate();
+	Update();
+	safe = true;
 	//Render Objects
-	IRender();
+	Render();
+	safe = true;
 
 	return safe;
 }

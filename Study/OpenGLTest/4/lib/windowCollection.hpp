@@ -8,8 +8,11 @@ class WindowCollection : public Object
 {
 	public:
 		std::shared_ptr<Window> GetWindow(int num);
+		WindowCollection()
+		{
+			AddToChildren(std::make_shared<Window>(800, 600));
+		}
 		bool WindowStatus();
-		bool IInit() override;
 
 };
 

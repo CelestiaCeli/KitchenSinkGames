@@ -1,4 +1,5 @@
 #pragma once
+#include <memory>
 #ifndef __RENDERCHAIN_H__
 #define __RENDERCHAIN_H__
 
@@ -8,11 +9,11 @@
 class RenderChain : public Object
 {
 	protected:
-		bool IUpdate() override;
-		bool IRender() override;
-	public:
-		WindowCollection* windowCollection = new WindowCollection();
 		bool IInit() override;
+	public:
+		std::shared_ptr<WindowCollection> windowCollection = std::make_unique<WindowCollection>();
+		RenderChain() {}
+		~RenderChain() {}
 };
 
 #endif
